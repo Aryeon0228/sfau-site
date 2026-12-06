@@ -524,3 +524,88 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .ink::after { animation: none; display: none; }
 }
+
+
+/* ───────── 나머지 구획: 어두운 구획은 유리 판, 밝은 구획은 종이 바탕에 흰 카드 ───────── */
+:root {
+  --card-bg: #FFFFFF;
+  --card-shadow: 0 1px 2px rgba(15, 23, 48, 0.06), 0 16px 40px -16px rgba(15, 23, 48, 0.2), inset 0 1px 0 #FFFFFF;
+}
+@media (prefers-color-scheme: light) {
+  :root { --surface: #F4F6FA; --surface-subtle: #EDF0F6; --faint: #5A6478; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --card-bg: var(--glass-fill), #1A2030; --card-shadow: var(--glass-shadow); }
+}
+/* 어두운 구획 안에서는 같은 이름의 색이 어두운 값으로 바뀐다 */
+.ink {
+  --text: var(--on-ink); --muted: var(--on-ink-muted); --faint: #A3ADC4;
+  --outline: rgba(255, 255, 255, 0.14); --outline-strong: rgba(255, 255, 255, 0.34);
+  --primary: var(--ink-accent); --primary-hover: #B7C9FF; --on-primary: var(--ink); --primary-subtle: rgba(157, 182, 255, 0.16);
+  --surface: rgba(11, 16, 28, 0.5);
+  --card-bg: var(--glass-fill), rgba(26, 36, 68, 0.7); --card-shadow: var(--glass-shadow);
+}
+.section { padding: 120px 0; }
+h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
+.section-head { margin-bottom: 64px; }
+
+/* 대표 이야기 */
+.quote { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.35; }
+.result { padding: 32px; border-top: 0; border-radius: 28px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+.result .big { font: var(--head-weight) clamp(64px, 8vw, 104px)/1 var(--font-head); letter-spacing: -0.02em; }
+
+/* 결과물 */
+.player { border: 0; border-radius: 28px; box-shadow: var(--card-shadow), 0 32px 64px -24px rgba(5, 10, 25, 0.7); }
+.looks { gap: 0; padding: 4px; border-radius: var(--pill); background: var(--card-bg); box-shadow: var(--card-shadow); }
+.look { border: 0; border-radius: var(--pill); background: transparent; color: var(--text); }
+.look:hover { background: rgba(255, 255, 255, 0.12); }
+.look[aria-selected="true"] { background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.66)); color: var(--ink);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 1px 4px rgba(5, 10, 25, 0.3); }
+.ex-block { padding: 32px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+.ex-block + .ex-block { margin-top: 16px; padding-top: 32px; border-top: 0; }
+.cards img { border: 0; border-radius: 12px; }
+
+/* 가격: 밝은 구획 위의 어두운 유리 카드 */
+.price { gap: 24px; align-items: stretch; }
+.price-main { position: relative; overflow: hidden; padding: 48px; border-radius: 28px; color: var(--on-ink);
+  --muted: var(--on-ink-muted); --primary: var(--ink-accent); --on-primary: var(--ink); --primary-hover: #B7C9FF;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(157, 182, 255, 0.28) 0%, rgba(157, 182, 255, 0) 60%), var(--glass-fill), #0F1730;
+  box-shadow: var(--glass-shadow), 0 32px 64px -24px rgba(15, 23, 48, 0.55); }
+.price-main .amount { font: var(--head-weight) clamp(52px, 6.4vw, 84px)/1 var(--font-head); letter-spacing: -0.02em; margin-top: 16px; }
+.price-main .btn { height: 52px; }
+.price-list { padding: 48px; border-radius: 28px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+
+/* 시작 순서 */
+.start { gap: 16px; }
+.start li { padding: 24px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+
+/* 자주 묻는 질문 */
+.faq { border-top: 0; display: grid; gap: 12px; }
+.faq details { border-bottom: 0; padding: 0 24px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+.faq details p { padding: 0 24px 24px 0; }
+
+/* 상담 */
+.form { padding: 32px; border-radius: 28px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+.field input, .field select, .field textarea { border-radius: 12px; }
+.ink .field input, .ink .field select, .ink .field textarea { border-color: rgba(255, 255, 255, 0.22); }
+.form .btn { height: 52px; }
+
+/* 바닥: 큰 글자 */
+.footer.ink { padding: 0 0 48px; border-top: 0; overflow: clip; }
+.footer-mark { text-align: center; white-space: nowrap; pointer-events: none; margin-bottom: 24px;
+  font: var(--head-weight) 30vw/0.82 var(--font-head); letter-spacing: -0.02em;
+  background: linear-gradient(180deg, rgba(238, 241, 248, 0.22) 0%, rgba(238, 241, 248, 0) 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 1023px) {
+  .section { padding: 80px 0; }
+}
+@media (max-width: 639px) {
+  .section { padding: 64px 0; }
+  .section-head { margin-bottom: 32px; }
+  .looks { border-radius: 24px; }
+  .price-main, .price-list { padding: 32px 24px; }
+  .form, .ex-block, .result { padding: 24px; }
+}
+/* 머리 줄 알약은 밝은 구획 위에서도 글자가 읽히게 더 짙게 깐다 */
+.header .brand, .header .nav, .header .menu-btn, .draft-bar { --glass-tint: rgba(15, 23, 48, 0.78); }
