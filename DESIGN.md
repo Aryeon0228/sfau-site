@@ -116,3 +116,6 @@ A single elegant balance scale made of thick clear glass and brushed silver meta
 ```
 
 결과: 은빛 금속 저울이 남색 바탕에서 돈다. 유리 재질과 "바닥 없음"은 반영되지 않았다. 파일 `public/assets/video/hero-scale.mp4`.
+- **WebGL 유리 프리즘** (`src/scripts/hero-glass.js`): 첫 화면 영상과 큰 "SFAU" 글자를 WebGL 로 그리고, 그 위에 기울어진 둥근 유리 판이 뒤 그림을 굴절시킨다. 가장자리에서 크게 휘고 색이 갈라지며, 왼쪽 위에서 빛을 받는다. 마우스를 천천히 따라온다. 외부 라이브러리 없이 셰이더 하나다. WebGL 이 안 되거나 움직임 줄이기 설정이면 영상만 보인다
+- **맑은 유리**: 알약은 뒤 흐림을 14 → 7px 로 줄이고 가장자리에 빛 고리(`--ring`)를 둘렀다. 김소연 님이 처음 버전을 "미농지 같다"고 해서 고친 것
+- **한계**: 머리 줄 알약과 카드는 CSS 라 뒤 그림을 굴절시키지 못한다. WebGL 은 캔버스 안의 그림만 굴절시킬 수 있고, 웹 페이지의 글 · 버튼은 읽어 오지 못한다
