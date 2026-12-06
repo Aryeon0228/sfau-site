@@ -611,14 +611,7 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
 .header .brand, .header .nav, .header .menu-btn, .draft-bar { --glass-tint: rgba(15, 23, 48, 0.78); }
 
 
-/* ───────── 맑은 유리: WebGL 프리즘 + 가장자리 빛 고리 ───────── */
-.hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 400ms var(--ease); }
-.hero.gl-on .hero-gl { opacity: 1; }
-.hero.gl-on .hero-bg { visibility: hidden; }
-/* 프리즘이 보이도록 가운데 덮개를 걷는다 */
-.hero.gl-on .hero-shade { background: linear-gradient(90deg, rgba(11, 16, 28, 0.6) 0%, rgba(11, 16, 28, 0) 46%),
-  linear-gradient(180deg, rgba(11, 16, 28, 0.45) 0%, rgba(11, 16, 28, 0) 26%, rgba(11, 16, 28, 0) 62%, rgba(11, 16, 28, 0.9) 100%); }
-
+/* ───────── 맑은 유리 ───────── */
 /* 뿌연 느낌을 줄인다: 덜 흐리고, 덜 짙고, 가장자리에 빛 고리 */
 :root { --glass-blur: blur(7px) saturate(1.8) brightness(1.08); --glass-tint: rgba(15, 23, 48, 0.3);
   --glass-fill: linear-gradient(155deg, rgba(255, 255, 255, 0.2), rgba(229, 239, 245, 0.02) 50%, rgba(215, 235, 250, 0.12));
@@ -636,4 +629,46 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
 .ink { --card-bg: radial-gradient(120% 80% at 0% 0%, rgba(157, 182, 255, 0.16) 0%, rgba(157, 182, 255, 0) 55%), var(--glass-fill), rgba(26, 36, 68, 0.42); }
 .node { background: var(--card-bg); }
 
-.hero.gl-on .hero-mark { visibility: hidden; } /* 큰 글자는 WebGL 안에서 그려 유리에 함께 굴절된다 */
+
+
+/* ───────── 굴절 유리 (glass.js 가 판마다 lg-on 을 붙인다) ───────── */
+/* 유리 뒤에 비칠 것: 구획 바탕에 비스듬한 빛줄기와 번지는 빛. 유리 가장자리에서 이 빛이 휜다 */
+.section.ink, .reel.ink, .footer.ink {
+  background-image:
+    linear-gradient(118deg, transparent 0 11%, rgba(157, 182, 255, 0.10) 11.2% 11.6%, transparent 12% 23%,
+      rgba(157, 182, 255, 0.05) 23% 27%, rgba(190, 208, 255, 0.22) 27.2% 27.5%, transparent 27.8% 41%,
+      rgba(110, 200, 255, 0.10) 41.2% 41.5%, transparent 42% 56%, rgba(157, 182, 255, 0.04) 56% 61%,
+      rgba(190, 208, 255, 0.20) 61.2% 61.5%, transparent 61.8% 74%, rgba(140, 150, 255, 0.12) 74.2% 74.6%, transparent 75% 88%,
+      rgba(157, 182, 255, 0.06) 88% 91%, rgba(190, 208, 255, 0.18) 91.2% 91.4%, transparent 91.8%),
+    radial-gradient(52% 44% at 12% 8%, rgba(72, 104, 255, 0.34), transparent 72%),
+    radial-gradient(46% 40% at 92% 62%, rgba(56, 176, 255, 0.20), transparent 72%),
+    radial-gradient(40% 36% at 30% 96%, rgba(120, 96, 255, 0.20), transparent 72%);
+}
+.section:not(.ink) {
+  background-image:
+    linear-gradient(118deg, transparent 0 14%, rgba(86, 120, 255, 0.07) 14.2% 14.6%, transparent 15% 33%,
+      rgba(86, 120, 255, 0.04) 33% 38%, rgba(86, 120, 255, 0.12) 38.2% 38.5%, transparent 38.8% 58%,
+      rgba(60, 170, 255, 0.08) 58.2% 58.6%, transparent 59% 79%, rgba(86, 120, 255, 0.04) 79% 83%, rgba(86, 120, 255, 0.12) 83.2% 83.5%, transparent 83.8%),
+    radial-gradient(50% 42% at 8% 12%, rgba(96, 130, 255, 0.20), transparent 72%),
+    radial-gradient(44% 40% at 94% 78%, rgba(70, 180, 255, 0.16), transparent 72%);
+}
+/* 유리 판: 가장자리까지 맑게. 뿌연 채움 · 번지는 안쪽 빛 없이, 가는 빛 선과 굴절만으로 두께를 낸다 (빛은 왼쪽 위에서) */
+.lg-on {
+  --lg-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.75),
+    inset -1px -1px 0 -0.5px rgba(210, 225, 255, 0.3), 0 1px 3px rgba(5, 10, 25, 0.25), 0 18px 40px -14px rgba(5, 10, 25, 0.55);
+  background: rgba(14, 20, 40, 0.16);
+  box-shadow: var(--lg-edge);
+}
+.header .lg-on, .draft-bar.lg-on { background: rgba(12, 18, 38, 0.4); }
+.price-main.lg-on { background: radial-gradient(90% 70% at 100% 0%, rgba(157, 182, 255, 0.2) 0%, rgba(157, 182, 255, 0) 60%), rgba(12, 18, 40, 0.3); }
+.js-pin .node.lg-on[data-state="on"] { background: rgba(60, 90, 200, 0.22);
+  box-shadow: var(--lg-edge), 0 0 0 1px var(--ink-accent), 0 0 32px rgba(157, 182, 255, 0.35); }
+/* 밝은 구획의 유리 판 */
+@media (prefers-color-scheme: light) {
+  .section:not(.ink) .lg-on:not(.price-main) {
+    --lg-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.6), inset 1.5px 1.5px 0 -0.5px #FFFFFF, inset -1px -1px 0 -0.5px rgba(120, 150, 220, 0.3),
+      0 1px 2px rgba(15, 23, 48, 0.06), 0 18px 40px -16px rgba(15, 23, 48, 0.28);
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+}
