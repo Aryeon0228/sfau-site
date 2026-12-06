@@ -428,3 +428,99 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   html { scroll-behavior: auto; }
   * { transition-duration: 0ms !important; }
 }
+
+
+/* ───────── 2026-12-06 다시 디자인: 영상 배경 · 유리 알약 · 빛줄 (threeui.com/exuvia 참고) ───────── */
+:root {
+  --glass-fill: linear-gradient(155deg, rgba(255, 255, 255, 0.18), rgba(229, 239, 245, 0.04) 56%, rgba(215, 235, 250, 0.13));
+  --glass-tint: rgba(15, 23, 48, 0.5);
+  --glass-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 3px rgba(5, 10, 25, 0.3), 0 8px 24px -6px rgba(5, 10, 25, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1.5px rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(14px) saturate(1.4);
+  --pill: 999px;
+}
+.glass, .brand, .nav, .glass-link, .draft-bar, .menu-btn {
+  background: var(--glass-fill), var(--glass-tint); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.btn { border-radius: var(--pill); padding: 0 24px; }
+
+/* 머리 줄: 화면 위에 떠 있는 유리 알약 세 개 */
+.header { position: fixed; top: 12px; left: 0; right: 0; background: none; border: 0; pointer-events: none; }
+.header .wrap { height: 52px; gap: 12px; }
+.header .wrap > * { pointer-events: auto; }
+.brand { height: 52px; padding: 0 24px; border-radius: var(--pill); }
+.nav { margin: 0 auto; padding: 4px; gap: 0; border-radius: var(--pill); }
+.nav a { padding: 0 16px; border-radius: var(--pill); color: var(--on-ink); font-size: 15px; }
+.nav a:hover { background: rgba(255, 255, 255, 0.14); }
+.header .btn-secondary { height: 52px; border: 0; color: var(--ink);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.66));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 1px 4px rgba(5, 10, 25, 0.3); }
+.header .btn-secondary:hover { background: #FFFFFF; }
+.menu-btn { width: 52px; height: 52px; border-radius: var(--pill); }
+.draft-bar { position: fixed; left: 16px; bottom: 16px; z-index: 20; padding: 8px 16px; border-radius: var(--pill);
+  color: var(--on-ink); font-size: 12px; font-weight: 600; }
+
+/* 첫 화면: 화면을 채우는 영상, 뒤에 깔린 큰 글자, 왼쪽 아래 문구 */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; padding: 0; background: var(--ink); }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; pointer-events: none; }
+.hero-shade { position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(11, 16, 28, 0.72) 0%, rgba(11, 16, 28, 0) 58%),
+    linear-gradient(180deg, rgba(11, 16, 28, 0.55) 0%, rgba(11, 16, 28, 0.1) 30%, rgba(11, 16, 28, 0.3) 55%, rgba(11, 16, 28, 0.94) 100%); }
+.hero-mark { position: absolute; top: 72px; left: 0; right: 0; text-align: center; white-space: nowrap; pointer-events: none;
+  font: var(--head-weight) 30vw/0.9 var(--font-head); letter-spacing: -0.02em;
+  background: linear-gradient(180deg, rgba(238, 241, 248, 0.2) 30%, rgba(238, 241, 248, 0.02) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-copy { position: absolute; left: max(24px, calc((100vw - 1120px) / 2 + 24px)); bottom: 72px; max-width: 640px; margin: 0; text-align: left; }
+.hero h1 { font-size: clamp(40px, 5.8vw, 76px); line-height: 1.1; }
+.hero .lead { max-width: 560px; margin-left: 0; color: var(--on-ink); }
+.hero-actions { justify-content: flex-start; }
+.hero .btn-primary { height: 52px; }
+.glass-link { position: absolute; right: max(24px, calc((100vw - 1120px) / 2 + 24px)); bottom: 72px; display: inline-flex; align-items: center; gap: 16px;
+  height: 60px; padding: 0 8px 0 24px; border-radius: var(--pill); color: var(--on-ink); font-weight: 600; text-decoration: none; }
+.glass-link .orb { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; color: var(--ink);
+  transition: transform 200ms var(--ease); }
+.glass-link:hover .orb { transform: rotate(-45deg); }
+
+/* 빛줄: 어두운 구획의 위쪽 가장자리를 따라 빛이 지나간다 */
+.ink { position: relative; }
+.ink::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(157, 182, 255, 0.22); z-index: 2; }
+.ink::after { content: ""; position: absolute; top: -1px; left: 0; width: 28%; height: 3px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(157, 182, 255, 0), #9DB6FF 70%, #FFFFFF);
+  box-shadow: 0 0 16px 2px rgba(157, 182, 255, 0.7); border-radius: 2px;
+  animation: beam 6s linear infinite; }
+.hero.ink::before, .hero.ink::after { top: auto; bottom: 0; }
+.hero.ink::after { bottom: -1px; }
+@keyframes beam { from { transform: translateX(-100%); } to { transform: translateX(460%); } }
+.section.ink, .reel { overflow: clip; }
+
+/* 영상 벽: 첫 화면 아래 띠 */
+.reel { padding: 64px 0 48px; }
+.reel .wall-clip { margin-top: 0; }
+
+/* 유리 판: 어두운 구획의 카드 */
+.node { border-radius: 20px; border: 0; background: var(--glass-fill), rgba(26, 36, 68, 0.7); box-shadow: var(--glass-shadow); }
+.js-pin .node[data-state="on"] { background: var(--glass-fill), rgba(34, 48, 96, 0.9);
+  box-shadow: var(--glass-shadow), 0 0 0 1px var(--ink-accent), 0 0 32px rgba(157, 182, 255, 0.35); }
+.tile { border-radius: 20px; border: 0; box-shadow: var(--glass-shadow); }
+
+@media (max-width: 899px) {
+  .nav { display: none; position: absolute; top: 64px; left: 24px; right: 24px; flex-direction: column; margin: 0; padding: 8px; border-radius: 24px; border: 0; }
+  .nav.open { display: flex; }
+  .nav a { color: var(--on-ink); height: 48px; }
+  .menu-btn { display: inline-flex; margin-left: auto; }
+  .header .cta { display: none; }
+}
+@media (max-width: 639px) {
+  .hero { padding: 0; }
+  .hero-mark { top: 96px; font-size: 34vw; }
+  .hero-copy { right: 24px; bottom: 112px; }
+  .hero h1 { font-size: 40px; }
+  .glass-link { left: 24px; right: auto; bottom: 32px; height: 52px; }
+  .glass-link .orb { width: 36px; height: 36px; }
+  .hero-shade { background: linear-gradient(180deg, rgba(11, 16, 28, 0.5) 0%, rgba(11, 16, 28, 0.2) 35%, rgba(11, 16, 28, 0.95) 78%); }
+  .draft-bar { left: auto; right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink::after { animation: none; display: none; }
+}

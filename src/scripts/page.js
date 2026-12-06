@@ -12,6 +12,17 @@ var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 첫 화면 영상: 움직임 줄이기 설정이면 멈추고, 화면 밖으로 나가면 쉰다
 var wallVideos = document.querySelectorAll('.wall video');
+// 첫 화면 배경 영상: 멈추면 다시 튼다. 움직임 줄이기 설정이면 첫 장면만 보인다
+var heroBg = document.querySelector('.hero-bg');
+if (heroBg) {
+  if (calm) { heroBg.removeAttribute('autoplay'); heroBg.pause(); }
+  else {
+    var keep = function () { if (heroBg.paused && !document.hidden) heroBg.play().catch(function () {}); };
+    ['pause', 'canplay'].forEach(function (ev) { heroBg.addEventListener(ev, keep); });
+    document.addEventListener('visibilitychange', keep);
+    keep();
+  }
+}
 if (calm) {
   wallVideos.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 } else if ('IntersectionObserver' in window) {

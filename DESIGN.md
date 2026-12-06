@@ -93,3 +93,22 @@ spacing: { control-height: 44px, section: 96px, section-mobile: 64px, max-width:
 - `public/assets/`: 영상 · 그림 · 아이콘
 - `이전-한장/`: 옮기기 전의 index.html · styles.css 보관본
 - 미리보기: `npm run dev` (포트 8801). 올릴 때: `npm run build` 뒤 `dist/` 폴더
+
+## 다시 디자인 (2026-12-06, 김소연 님 요청)
+
+참고: https://threeui.com/exuvia (리퀴드 글라스 · 빛줄), SceneAI 영상 히어로 프롬프트 두 개. 가져온 것은 분위기와 만드는 법이고, 그림 · 문구 · 글꼴은 가져오지 않았다.
+
+- **첫 화면**: 화면을 채우는 배경 영상 한 편 + 위아래 · 왼쪽 어두운 덮개 + 뒤에 깔린 큰 "SFAU" + 왼쪽 아래 제목 · 버튼 + 오른쪽 아래 유리 알약 링크
+- **유리 알약**: `--glass-fill`(155도 흰 그라데이션) + `--glass-tint`(잉크 50%) + `--glass-shadow`(안쪽 위 · 아래 흰 빛, 바깥 그림자) + 뒤 흐림 14px. 머리 줄 · 메뉴 · 시안 딱지 · 유리 링크에 쓴다
+- **둥글기 예외**: 버튼과 알약은 999px, 어두운 구획의 카드는 20px. 작업실 기준 8~10 을 벗어나며, 김소연 님이 이 참고 사이트를 직접 골라서 따른다
+- **빛줄**: 어두운 구획 가장자리의 1px 선 위로 강조색 빛이 6초에 한 번 지나간다. 움직임 줄이기 설정에서는 선만 남는다
+- **영상 벽**: 첫 화면에서 빼서 바로 아래 띠(`Reel.astro`)로 옮겼다
+- **아직 안 바꾼 곳**: 밝은 구획(대표 이야기 · 자동화 · 결과물 · 가격 · 시작 · 질문 · 상담)은 예전 모양 그대로다
+
+### 배경 영상 프롬프트 (힉스필드 Seedance 2.5, 16:9, 8초, 56크레딧)
+
+```text
+A single elegant balance scale made of thick clear glass and brushed silver metal, slowly rotating on its vertical axis in the center of the frame, floating in empty space. Deep navy ink background (#0F1730), completely dark and clean, no floor, no props. Soft key light from the upper left, cool icy blue rim light on the edges, subtle caustics and refraction inside the glass, gentle specular highlights. Slow, smooth, continuous rotation at constant speed, static locked camera, shallow depth of field. Premium 3D product render, photorealistic materials, minimal, calm. No text, no letters, no logos, no people, no gold, no yellow.
+```
+
+결과: 은빛 금속 저울이 남색 바탕에서 돈다. 유리 재질과 "바닥 없음"은 반영되지 않았다. 파일 `public/assets/video/hero-scale.mp4`.
