@@ -1,0 +1,38 @@
+---
+import Player from './Player.jsx';
+---
+<section class="section subtle" id="examples">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>직접 보고 판단하세요</h2>
+      <p class="lead">노무법인 권리 계정용으로 프로그램이 만든 영상과 블로그 이미지입니다.</p>
+    </div>
+    <div class="examples">
+      <div>
+        <Player client:load />
+      </div>
+      <div>
+        <div class="ex-block">
+          <h3><span class="ic ic-movie"></span>숏폼 영상</h3>
+          <p>주제 한 줄이면 대본 · 내레이션 · 화면 · 효과음이 붙은 9:16 영상이 나옵니다.</p>
+          <ul class="ticks">
+            <li><span class="ic s20 ic-check"></span>숫자 굴리기 · 도장 · 저울 등 움직임 22종</li>
+            <li><span class="ic s20 ic-check"></span>아이보리 · 깊은 파랑 · 블랙 골드 모양</li>
+            <li><span class="ic s20 ic-check"></span>사무소 이름 · 상담 번호 고정 표시</li>
+          </ul>
+        </div>
+        <div class="ex-block">
+          <h3><span class="ic ic-image"></span>블로그 글</h3>
+          <p>본문 2,500~3,500자에 연결 이미지 5장, 해시태그, 글 끝의 법령 근거 목록까지 한 번에 만듭니다.</p>
+          <div class="cards">
+            <img src={`${import.meta.env.BASE_URL}assets/img/card-01.jpg`} alt="블로그 이미지 표지" loading="lazy">
+            <img src={`${import.meta.env.BASE_URL}assets/img/card-02.jpg`} alt="블로그 이미지 질문 1" loading="lazy">
+            <img src={`${import.meta.env.BASE_URL}assets/img/card-03.jpg`} alt="블로그 이미지 질문 2" loading="lazy">
+            <img src={`${import.meta.env.BASE_URL}assets/img/card-04.jpg`} alt="블로그 이미지 질문 3" loading="lazy">
+            <img src={`${import.meta.env.BASE_URL}assets/img/card-05.jpg`} alt="블로그 이미지 질문 4" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

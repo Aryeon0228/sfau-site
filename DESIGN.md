@@ -1,0 +1,95 @@
+---
+version: alpha
+name: SFAU 판매 홈페이지
+description: 전문직 사무소 대표에게 숏폼 · 블로그 자동화 프로그램을 소개하고 상담 신청을 받는 한 장짜리 소개 페이지
+colors:
+  primary: "#2346C9"
+  primary-hover: "#1B38A6"
+  on-primary: "#FFFFFF"
+  error: "#C62828"
+  success: "#1E7B3C"
+  light:
+    surface: "#FFFFFF"
+    surface-subtle: "#F4F6FA"
+    primary-subtle: "#EAF0FE"
+    on-surface: "#131A2B"
+    on-surface-muted: "#465066"
+    on-surface-faint: "#626C80"
+    outline: "#D6DBE6"
+    outline-strong: "#7F899D"
+  dark:
+    surface: "#11151E"
+    surface-raised: "#1A2030"
+    on-surface: "#E7EAF2"
+    on-surface-muted: "#B5BDCC"
+    on-surface-faint: "#8E98AA"
+    outline: "#2D3547"
+    outline-strong: "#606B82"
+    primary: "#9DB6FF"
+    on-primary: "#0F1730"
+    primary-subtle: "#1E2947"
+  ink:
+    surface: "#0F1730"
+    surface-raised: "#1A2444"
+    outline: "#33405F"
+    on-surface: "#EEF1F8"
+    on-surface-muted: "#B9C2D6"
+    accent: "#9DB6FF"
+typography:
+  display: { fontFamily: NanumSquareNeoHeavy, fontSize: 48px, fontWeight: 400, lineHeight: 1.2 }
+  headline-lg: { fontFamily: NanumSquareNeoHeavy, fontSize: 36px, fontWeight: 400, lineHeight: 1.25 }
+  headline-md: { fontFamily: NanumSquareNeoHeavy, fontSize: 30px, fontWeight: 400, lineHeight: 1.25 }
+  title-md: { fontFamily: IBM Plex Sans KR, fontSize: 20px, fontWeight: 600, lineHeight: 1.25 }
+  body-lg: { fontFamily: IBM Plex Sans KR, fontSize: 20px, fontWeight: 400, lineHeight: 1.5 }
+  body-md: { fontFamily: IBM Plex Sans KR, fontSize: 16px, fontWeight: 400, lineHeight: 1.6 }
+  body-sm: { fontFamily: IBM Plex Sans KR, fontSize: 14px, fontWeight: 400, lineHeight: 1.6 }
+  label-md: { fontFamily: IBM Plex Sans KR, fontSize: 16px, fontWeight: 600, lineHeight: 1.25 }
+rounded: { md: 8px, lg: 10px }
+spacing: { control-height: 44px, section: 96px, section-mobile: 64px, max-width: 1120px }
+---
+
+## Overview
+
+구매자는 노무 · 법률 사무소의 중장년 대표다. 화려함보다 "믿고 맡길 수 있다"가 먼저 읽혀야 한다. 흰 바탕에 짙은 글자, 로열 블루 하나만 주색으로 쓰고, 그림은 프로그램이 실제로 만든 영상 · 이미지만 쓴다. 샘플로 받은 venturecraft.kr 에서는 구획 순서(문제 → 기능 → 결과물 → 가격 → 순서 → 질문 → 상담)만 참고했고 색 · 그림 · 문구는 가져오지 않았다.
+
+## Colors
+
+- primary 는 주 버튼, 링크, 선택된 영상 단추, 구획의 아이콘에만 쓴다.
+- ink 는 머리 줄, 첫 화면, "3중 점검", "영상 구성" 구획에 쓰는 짙은 남색이다. 가격 · 질문 · 상담은 밝게 둔다 (2026-12-06 김소연 님 결정). 밝은 화면 · 어두운 화면에서 같은 값이고, ink 위 주 버튼은 accent 바탕에 ink 글자다.
+- 영상 · 블로그 이미지가 색을 많이 가지므로 페이지 자체에는 다른 색을 더하지 않는다.
+
+## Typography
+
+제목은 나눔스퀘어 네오 헤비 (2026-12-06 김소연 님 확정. 굵고 튼튼한 고딕을 선호, 명조 · 꾸밈 있는 글꼴은 싫어함), 본문 · 버튼은 IBM Plex Sans KR. 나눔스퀘어 네오는 네이버 글꼴 서버에서 불러오며 굵기가 글꼴 이름에 들어 있어 font-weight 는 400 으로 둔다. 크기 단계 12 · 14 · 16 · 20 · 24 · 30 · 36 · 48.
+
+## Layout
+
+최대 너비 1120, 좌우 여백 24. 구획 위아래 96(모바일 64). 분기점 639 · 1023. 첫 화면은 가운데 정렬로 큰 제목 → 두 줄 문구 → 주 버튼 하나 → 화면 폭을 넘는 영상 벽 순서이고 반반 틀을 쓰지 않는다. 첫 화면 제목만 72(태블릿 48, 모바일 36)로 단계 밖 크기를 쓴다 (2026-12-06 김소연 님이 참고 사이트를 보고 승인한 예외).
+
+## Elevation & Depth
+
+그림자를 쓰지 않는다. 구획은 `surface` 와 `surface-subtle` 을 번갈아 나눈다.
+
+## Shapes
+
+둥글기 8, 영상 · 판은 10. 아이콘은 Material Symbols 를 `assets/icons` 에 내려받아 CSS 마스크로 쓴다.
+
+## Motion & Micro-interaction
+
+버튼 색 150ms, 질문 펼침 화살표 200ms, 구획 등장 400ms, 숫자 굴리기 1200ms. 넓은 화면(1024 이상, 높이 720 이상)에서 "3중 점검"과 "영상 구성"은 화면을 붙잡고 스크롤에 따라 진행한다. 첫 화면 영상만 자동 재생한다. "움직임 줄이기" 설정이면 모두 끈다. 외부 움직임 라이브러리는 쓰지 않는다.
+
+## Voice & Content Strategy
+
+이름표 · 버튼은 개조식, 설명과 질문 답은 짧은 문장. 버튼 이름은 "도입 상담 신청"으로 통일한다. 요금이 따로 드는 것(AI 사용료)은 가격 구획에서 빼지 않는다.
+
+## 프로젝트 구조 (2026-12-06 Astro + React 로 옮김)
+
+- 틀: Astro. 결과물은 미리 만들어진 HTML 이라 검색에 걸린다. 움직이는 부품만 React 로 붙인다.
+- `src/pages/index.astro`: 구획 순서
+- `src/components/*.astro`: 구획 하나에 파일 하나 (Hero · Story · Check · Flow · Layers · Examples · Price · Start · Faq · Contact)
+- `src/components/*.jsx`: React 부품 (Player 영상 고르기, ContactForm 상담 양식). `client:load` 로 붙인다
+- `src/scripts/page.js`: 메뉴 · 스크롤 등장 · 숫자 굴리기 · 고정 연출
+- `src/styles/global.css`: 토큰과 모든 스타일. 그림 경로는 `/assets/…`
+- `public/assets/`: 영상 · 그림 · 아이콘
+- `이전-한장/`: 옮기기 전의 index.html · styles.css 보관본
+- 미리보기: `npm run dev` (포트 8801). 올릴 때: `npm run build` 뒤 `dist/` 폴더
