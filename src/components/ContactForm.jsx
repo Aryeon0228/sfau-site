@@ -36,7 +36,7 @@ export default function ContactForm() {
       <div className="row2">
         <div className="field">
           <label htmlFor="f-tel">연락처</label>
-          <input id="f-tel" name="tel" type="tel" autoComplete="tel" placeholder="010-0000-0000" required />
+          <input id="f-tel" name="tel" type="tel" autoComplete="tel" required />
         </div>
         <div className="field">
           <label htmlFor="f-job">업종</label>
