@@ -706,7 +706,19 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
 }
 
 /* ===== 3중 점검 프리즘: 초안 한 줄기가 프리즘을 지나 세 점검으로 갈라진다 ===== */
-.flow { grid-template-columns: 1fr 232px 2.2fr 32px 1.3fr; }
+.flow { grid-template-columns: 1fr 232px 3fr; }
+/* 결론은 점검 카드 아래에 둔다. 스크롤 방향(아래)과 읽는 방향을 맞춘다 */
+@media (min-width: 1024px) {
+  .flow > .arrow { grid-column: 3; transform: rotate(90deg); }
+  .outcomes { grid-column: 3; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .outcome, .outcome:first-child { padding: 0; border-top: 0; }
+  .flow { row-gap: 12px; }
+  /* 한 화면 높이에 들어가도록 제목을 한 줄로, 카드를 조금 낮게 */
+  #check .section-head { max-width: none; }
+  .js-pin#check .section-head { margin-bottom: 24px; }
+  .js-pin#check .node { padding: 18px 24px; }
+  .js-pin#check .pin-bar { margin-top: 24px; }
+}
 .prism { position: relative; align-self: stretch; min-height: 200px; display: grid; align-items: center; justify-items: start; padding-left: 20px; }
 .prism img { position: relative; width: 168px; height: auto; filter: brightness(1.1); }
 .beams { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
