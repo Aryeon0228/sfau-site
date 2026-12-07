@@ -708,3 +708,36 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
     @keyframes depth-foot { from { transform: translateY(40%) scale(0.86); } to { transform: none; } }
   }
 }
+
+/* ===== 3중 점검 프리즘: 초안 한 줄기가 프리즘을 지나 세 점검으로 갈라진다 ===== */
+.flow { grid-template-columns: 1fr 232px 2.2fr 32px 1.3fr; }
+.prism { position: relative; align-self: stretch; min-height: 200px; display: grid; align-items: center; justify-items: start; padding-left: 20px; }
+.prism img { position: relative; width: 168px; height: auto; filter: brightness(1.1); }
+.beams { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.beams.tall { display: none; }
+.beams path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--beam); stroke-linecap: round; }
+.beams .core { stroke-width: 2; }
+.beams .spark { stroke: none; }
+.beams .halo { stroke-width: 12; opacity: 0.55; filter: blur(6px); }
+.beams .cone { fill: var(--beam); stroke: none; opacity: 0.2; }
+.beam { transition: opacity 500ms var(--ease); }
+.beam.in { --beam: #C9D2E6; }
+.beam.b1, .checks .node:nth-child(1) { --beam: #F2ECDD; }
+.beam.b2, .checks .node:nth-child(2) { --beam: #9FD6FF; }
+.beam.b3, .checks .node:nth-child(3) { --beam: #7F8DFF; }
+.checks .node .ic:first-child { color: var(--beam); }
+.checks .node { box-shadow: var(--lg-edge, var(--glass-shadow)), -22px 0 44px -22px var(--beam); }
+.js-pin .beam[data-state="wait"] { opacity: 0.05; }
+.js-pin .checks .node[data-state="wait"] { box-shadow: var(--lg-edge, var(--glass-shadow)); }
+.js-pin .checks .node { transition: opacity 300ms var(--ease), background-color 300ms var(--ease), box-shadow 500ms var(--ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .beams .spark { stroke: #fff; stroke-width: 2; stroke-dasharray: 10 60; animation: beam-flow 1.8s linear infinite; }
+  @keyframes beam-flow { to { stroke-dashoffset: -70; } }
+}
+@media (max-width: 1023px) {
+  .flow { grid-template-columns: 1fr; }
+  .prism { min-height: 0; height: 176px; justify-items: center; padding-left: 0; }
+  .prism img { width: 128px; }
+  .beams.wide { display: none; }
+  .beams.tall { display: block; }
+}

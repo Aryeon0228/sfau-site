@@ -143,3 +143,15 @@ A silver metal balance scale on a deep navy background makes exactly one full, s
 - 구획 바탕: 빛줄기가 내용보다 느리게 흐른다
 - 유리 판 · 제목 · 영상: 작게 뒤에 있다가 다가오며 제 크기가 된다. 영상 벽과 바닥 큰 글자는 지나가는 동안 커진다
 - 꺼지는 경우: 움직임 줄이기 설정, 스크롤 연동을 지원하지 않는 브라우저(파이어폭스). 그때는 가만히 있는 화면
+
+## 3중 점검 프리즘 (시안, 2026-12-07)
+
+- 뜻: 초안 한 줄기 빛이 프리즘(SFAU)을 지나 법령 · 판례 · 기존 포스팅 세 갈래로 갈라져 카드를 밝힌다. 참고는 obsidianui 의 v-prism 이고, 가져온 것은 아이디어뿐이다 (코드 · three.js 는 쓰지 않음)
+- 파일: `src/components/Check.astro` 의 `.prism`, 스타일은 `global.css` 끝의 "3중 점검 프리즘" 블록, 그림 `public/assets/img/prism.webp`
+- 빛 색: 아이보리 #F2ECDD · 하늘 #9FD6FF · 파랑 #7F8DFF. 무지개 원색(빨강 · 노랑)은 쓰지 않는다
+- 움직임: 넓은 화면에서는 스크롤 단계에 맞춰 빛줄기가 하나씩 켜진다. 좁은 화면에서는 위에서 아래로 갈라지는 그림으로 항상 켜져 있다
+- 프리즘 그림 프롬프트 (힉스필드 gpt_image_2_6, 1:1, 0.75크레딧). 검은 바탕을 밝기 기준으로 투명하게 바꿔 썼다
+
+```text
+A single solid triangular glass prism, equilateral, standing upright and seen straight from the front so it reads as a clean triangle with slight three-quarter depth, centered with generous empty margin, on a pure solid black background (#000000). Thick crystal-clear optical glass, polished beveled edges, crisp bright specular highlights along the left edges from a key light at the upper left, cool icy blue and soft ivory internal reflections, subtle refraction and faint caustics inside the glass. No light beams, no rainbow, no floor, no reflection surface, no shadow, no props. Photorealistic premium 3D product render, minimal, calm. No text, no letters, no logos, no gold, no yellow.
+```
