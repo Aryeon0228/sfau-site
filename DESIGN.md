@@ -116,9 +116,16 @@ A single elegant balance scale made of thick clear glass and brushed silver meta
 ```
 
 결과: 은빛 금속 저울이 남색 바탕에서 돈다. 유리 재질과 "바닥 없음"은 반영되지 않았다. 파일 `public/assets/video/hero-scale.mp4`.
-- **WebGL 유리 프리즘** (`src/scripts/hero-glass.js`): 첫 화면 영상과 큰 "SFAU" 글자를 WebGL 로 그리고, 그 위에 기울어진 둥근 유리 판이 뒤 그림을 굴절시킨다. 가장자리에서 크게 휘고 색이 갈라지며, 왼쪽 위에서 빛을 받는다. 마우스를 천천히 따라온다. 외부 라이브러리 없이 셰이더 하나다. WebGL 이 안 되거나 움직임 줄이기 설정이면 영상만 보인다
 - **맑은 유리**: 알약은 뒤 흐림을 14 → 7px 로 줄이고 가장자리에 빛 고리(`--ring`)를 둘렀다. 김소연 님이 처음 버전을 "미농지 같다"고 해서 고친 것
-- **한계**: 머리 줄 알약과 카드는 CSS 라 뒤 그림을 굴절시키지 못한다. WebGL 은 캔버스 안의 그림만 굴절시킬 수 있고, 웹 페이지의 글 · 버튼은 읽어 오지 못한다
+### 배경 영상 다시 뽑기 (2026-12-07, Seedance 2.5 omni_reference, 16:9, 8초, 1080p, 128크레딧)
+
+첫 영상이 반복 지점에서 툭 튀어서 다시 뽑았다. 첫 영상의 첫 장면을 시작 그림과 끝 그림에 똑같이 넣어 이음매를 맞췄다.
+
+```text
+A silver metal balance scale on a deep navy background makes exactly one full, smooth 360-degree rotation around its vertical axis at perfectly constant speed, ending in exactly the same pose as the first frame so the clip loops seamlessly. The camera is completely static and locked, no zoom, no pan, no cuts. Lighting stays constant: soft key light from the upper left, cool blue rim light. The pans hang still, no swinging. Photorealistic premium 3D product render, clean and calm. No text, no letters, no logos, no people, no gold, no yellow.
+```
+
+결과: 첫 · 끝 장면이 같아 반복이 이어진다. 한 방향 등속 회전은 아니고 돌다가 정면으로 돌아온다. 지금 쓰는 파일이 이것이다.
 
 ## 굴절 유리 (창 · 판 · 알약)
 
@@ -128,3 +135,11 @@ A single elegant balance scale made of thick clear glass and brushed silver meta
 - 유리 뒤 배경: 구획 바탕에 비스듬한 빛줄기와 번지는 빛 (유리가 휠 것이 있어야 유리로 보인다)
 - 한계: 크롬 계열에서만 굴절. 사파리 · 파이어폭스는 기존 CSS 유리(흐림 + 빛 고리)로 보인다
 - 첫 화면: three.js 임시 물체는 뺐다. 저울 영상만 쓴다
+
+## 스크롤 공간감
+
+- 위치: `global.css` 끝의 "공간감" 블록. 스크립트 없이 CSS 스크롤 연동 애니메이션(`animation-timeline: view()`)만 쓴다
+- 첫 화면: 저울 영상은 천천히 커지며 뒤에 남고, 큰 SFAU 글자는 더 느리게 흐려지고, 문구와 버튼은 먼저 올라가 사라진다
+- 구획 바탕: 빛줄기가 내용보다 느리게 흐른다
+- 유리 판 · 제목 · 영상: 작게 뒤에 있다가 다가오며 제 크기가 된다. 영상 벽과 바닥 큰 글자는 지나가는 동안 커진다
+- 꺼지는 경우: 움직임 줄이기 설정, 스크롤 연동을 지원하지 않는 브라우저(파이어폭스). 그때는 가만히 있는 화면

@@ -659,7 +659,7 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
   background: rgba(14, 20, 40, 0.16);
   box-shadow: var(--lg-edge);
 }
-.header .lg-on, .draft-bar.lg-on { background: rgba(12, 18, 38, 0.4); }
+.header .lg-on, .draft-bar.lg-on { background: rgba(12, 18, 38, 0.6); } /* 메뉴 글자가 뒤 내용과 겹쳐도 읽히게 */
 .price-main.lg-on { background: radial-gradient(90% 70% at 100% 0%, rgba(157, 182, 255, 0.2) 0%, rgba(157, 182, 255, 0) 60%), rgba(12, 18, 40, 0.3); }
 .js-pin .node.lg-on[data-state="on"] { background: rgba(60, 90, 200, 0.22);
   box-shadow: var(--lg-edge), 0 0 0 1px var(--ink-accent), 0 0 32px rgba(157, 182, 255, 0.35); }
@@ -671,4 +671,40 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
     background: rgba(255, 255, 255, 0.3);
   }
 
+}
+
+
+/* ───────── 공간감: 스크롤에 따라 층마다 다르게 움직이고 크기가 바뀐다 ───────── */
+/* 브라우저의 스크롤 연동 애니메이션을 쓴다. 지원하지 않는 브라우저 · 움직임 줄이기 설정에서는 가만히 있다 */
+.hero { overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* 첫 화면: 내려가면 저울은 천천히 다가오고, 큰 글자는 더 느리게 뒤로 남고, 문구는 먼저 올라가 사라진다 */
+    .hero { view-timeline: --hero block; }
+    .hero-bg, .hero-mark, .hero-copy, .hero .glass-link { animation: linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero-bg { animation-name: depth-far; }
+    .hero-mark { animation-name: depth-mark; }
+    .hero-copy, .hero .glass-link { animation-name: depth-near; }
+    @keyframes depth-far { to { transform: translateY(24%) scale(1.22); } }
+    @keyframes depth-mark { to { transform: translateY(60%) scale(1.12); opacity: 0; } }
+    @keyframes depth-near { to { transform: translateY(-120px); opacity: 0; } }
+
+    /* 구획 바탕의 빛줄기는 내용보다 느리게 흐른다 (유리 뒤에서 빛이 따로 움직인다) */
+    .section, .reel.ink, .footer.ink { background-repeat: no-repeat; background-size: 100% calc(100% + 36vh);
+      animation: depth-light linear both; animation-timeline: view(); }
+    @keyframes depth-light { from { background-position: 0 -36vh; } to { background-position: 0 0; } }
+
+    /* 유리 판과 영상은 뒤에서 작게 있다가 다가오며 제 크기가 된다 */
+    .result, .ex-block, .price-main, .price-list, .start li, .faq details, .form, .examples .player {
+      animation: depth-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes depth-rise { from { transform: translateY(72px) scale(0.9); } to { transform: none; } }
+    .section-head h2 { animation: depth-head linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes depth-head { from { transform: translateY(40px) scale(1.08); transform-origin: left center; } to { transform: none; transform-origin: left center; } }
+
+    /* 영상 벽과 바닥 큰 글자는 지나가는 동안 조금씩 커진다 */
+    .reel .wall { animation: depth-wall linear both; animation-timeline: view(); }
+    @keyframes depth-wall { from { transform: scale(0.9); } to { transform: scale(1.08); } }
+    .footer-mark { animation: depth-foot linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    @keyframes depth-foot { from { transform: translateY(40%) scale(0.86); } to { transform: none; } }
+  }
 }
