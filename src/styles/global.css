@@ -24,26 +24,25 @@
   --font-body: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
   --head-weight: 400; /* 굵기가 글꼴 이름에 들어 있다 */
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  color-scheme: light dark;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary: #9DB6FF;
-    --primary-hover: #B7C9FF;
-    --on-primary: #0F1730;
-    --primary-subtle: #1E2947;
-    --surface: #11151E;
-    --surface-subtle: #1A2030;
-    --text: #E7EAF2;
-    --muted: #B5BDCC;
-    --faint: #8E98AA;
-    --outline: #2D3547;
-    --outline-strong: #606B82;
-    --error: #FF9A9A;
-    --success: #7FD39A;
-    --ink: #0B101C;
-  }
+/* 다크 하나만 쓴다 */
+:root {
+  --primary: #9DB6FF;
+  --primary-hover: #B7C9FF;
+  --on-primary: #0F1730;
+  --primary-subtle: #1E2947;
+  --surface: #11151E;
+  --surface-subtle: #1A2030;
+  --text: #E7EAF2;
+  --muted: #B5BDCC;
+  --faint: #8E98AA;
+  --outline: #2D3547;
+  --outline-strong: #606B82;
+  --error: #FF9A9A;
+  --success: #7FD39A;
+  --ink: #0B101C;
 }
 
 * { box-sizing: border-box; }
@@ -531,12 +530,8 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   --card-bg: #FFFFFF;
   --card-shadow: 0 1px 2px rgba(15, 23, 48, 0.06), 0 16px 40px -16px rgba(15, 23, 48, 0.2), inset 0 1px 0 #FFFFFF;
 }
-@media (prefers-color-scheme: light) {
-  :root { --surface: #F4F6FA; --surface-subtle: #EDF0F6; --faint: #5A6478; }
-}
-@media (prefers-color-scheme: dark) {
-  :root { --card-bg: var(--glass-fill), #1A2030; --card-shadow: var(--glass-shadow); }
-}
+/* 다크 하나만 쓴다 */
+:root { --card-bg: var(--glass-fill), #1A2030; --card-shadow: var(--glass-shadow); }
 /* 어두운 구획 안에서는 같은 이름의 색이 어두운 값으로 바뀐다 */
 .ink {
   --text: var(--on-ink); --muted: var(--on-ink-muted); --faint: #A3ADC4;
@@ -634,7 +629,8 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
 /* ───────── 굴절 유리 (glass.js 가 판마다 lg-on 을 붙인다) ───────── */
 /* 유리 뒤에 비칠 것: 구획 바탕에 비스듬한 빛줄기와 번지는 빛. 유리 가장자리에서 이 빛이 휜다 */
 .section.ink, .reel.ink, .footer.ink {
-  background-image:
+  --edge: var(--ink);
+  --lights:
     linear-gradient(118deg, transparent 0 11%, rgba(157, 182, 255, 0.10) 11.2% 11.6%, transparent 12% 23%,
       rgba(157, 182, 255, 0.05) 23% 27%, rgba(190, 208, 255, 0.22) 27.2% 27.5%, transparent 27.8% 41%,
       rgba(110, 200, 255, 0.10) 41.2% 41.5%, transparent 42% 56%, rgba(157, 182, 255, 0.04) 56% 61%,
@@ -645,13 +641,25 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
     radial-gradient(40% 36% at 30% 96%, rgba(120, 96, 255, 0.20), transparent 72%);
 }
 .section:not(.ink) {
-  background-image:
+  --edge: var(--surface);
+  --lights:
     linear-gradient(118deg, transparent 0 14%, rgba(86, 120, 255, 0.07) 14.2% 14.6%, transparent 15% 33%,
       rgba(86, 120, 255, 0.04) 33% 38%, rgba(86, 120, 255, 0.12) 38.2% 38.5%, transparent 38.8% 58%,
       rgba(60, 170, 255, 0.08) 58.2% 58.6%, transparent 59% 79%, rgba(86, 120, 255, 0.04) 79% 83%, rgba(86, 120, 255, 0.12) 83.2% 83.5%, transparent 83.8%),
     radial-gradient(50% 42% at 8% 12%, rgba(96, 130, 255, 0.20), transparent 72%),
-    radial-gradient(44% 40% at 94% 78%, rgba(70, 180, 255, 0.16), transparent 72%);
+    radial-gradient(44% 40% at 94% 78%, rgba(70, 180, 255, 0.16), transparent 72%),
+    linear-gradient(transparent, transparent); /* 층 수를 잉크 구획과 맞춘다 */
 }
+.section.subtle { --edge: var(--surface-subtle); }
+/* 구획 위아래 끝에서 빛이 바탕색으로 잦아든다. 빛줄기가 경계에서 뚝 끊기지 않는다 */
+.section.ink, .section:not(.ink), .reel.ink, .footer.ink {
+  background-image:
+    linear-gradient(to bottom, var(--edge) 0, transparent 220px, transparent calc(100% - 220px), var(--edge) 100%),
+    var(--lights);
+}
+/* 다크 모드: 모든 구획이 같은 어두운 색으로 잦아들어 서로 이어진다 */
+/* 다크 하나만 쓴다 */
+.section, .section.subtle, .section.ink, .reel.ink, .footer.ink { --edge: #0B101C; }
 /* 유리 판: 가장자리까지 맑게. 뿌연 채움 · 번지는 안쪽 빛 없이, 가는 빛 선과 굴절만으로 두께를 낸다 (빛은 왼쪽 위에서) */
 .lg-on {
   --lg-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.75),
@@ -664,16 +672,6 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
 .js-pin .node.lg-on[data-state="on"] { background: rgba(60, 90, 200, 0.22);
   box-shadow: var(--lg-edge), 0 0 0 1px var(--ink-accent), 0 0 32px rgba(157, 182, 255, 0.35); }
 /* 밝은 구획의 유리 판 */
-@media (prefers-color-scheme: light) {
-  .section:not(.ink) .lg-on:not(.price-main) {
-    --lg-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.6), inset 1.5px 1.5px 0 -0.5px #FFFFFF, inset -1px -1px 0 -0.5px rgba(120, 150, 220, 0.3),
-      0 1px 2px rgba(15, 23, 48, 0.06), 0 18px 40px -16px rgba(15, 23, 48, 0.28);
-    background: rgba(255, 255, 255, 0.3);
-  }
-
-}
-
-
 /* ───────── 공간감: 스크롤에 따라 층마다 다르게 움직이고 크기가 바뀐다 ───────── */
 /* 브라우저의 스크롤 연동 애니메이션을 쓴다. 지원하지 않는 브라우저 · 움직임 줄이기 설정에서는 가만히 있다 */
 .hero { overflow: clip; }
@@ -690,9 +688,10 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
     @keyframes depth-near { to { transform: translateY(-120px); opacity: 0; } }
 
     /* 구획 바탕의 빛줄기는 내용보다 느리게 흐른다 (유리 뒤에서 빛이 따로 움직인다) */
-    .section, .reel.ink, .footer.ink { background-repeat: no-repeat; background-size: 100% calc(100% + 36vh);
+    .section, .reel.ink, .footer.ink { background-repeat: no-repeat;
+      background-size: 100% 100%, 100% calc(100% + 36vh), 100% calc(100% + 36vh), 100% calc(100% + 36vh), 100% calc(100% + 36vh);
       animation: depth-light linear both; animation-timeline: view(); }
-    @keyframes depth-light { from { background-position: 0 -36vh; } to { background-position: 0 0; } }
+    @keyframes depth-light { from { background-position: 0 0, 0 -36vh, 0 -36vh, 0 -36vh, 0 -36vh; } to { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } }
 
     /* 유리 판과 영상은 뒤에서 작게 있다가 다가오며 제 크기가 된다 */
     .result, .ex-block, .price-main, .price-list, .start li, .faq details, .form, .examples .player {
