@@ -274,7 +274,7 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
   .flow-phone.live { display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: start; }
   .flow-phone.live .phone-col { display: block; position: sticky; top: calc(64px + max(24px, (100svh - 64px - 568px) / 2)); }
   .flow-phone.live .steps { grid-template-columns: 1fr; gap: 0; }
-  .flow-phone.live .step { min-height: 40svh; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 32px;
+  .flow-phone.live .step { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 32px;
     border-top: 0; border-left: 2px solid var(--outline); opacity: 0.4; transition: opacity 250ms var(--ease), border-color 250ms var(--ease); }
   .flow-phone.live .step[data-on="true"] { opacity: 1; border-left-color: var(--primary); }
   .flow-phone.live .step-no { display: block; margin-bottom: 12px; }
@@ -736,10 +736,22 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
   .checks { grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
   .prism { height: 150px; }
   .prism img { width: 116px; }
-  .outcomes { grid-template-columns: 1fr 1fr; gap: 32px; width: min(100%, 820px); justify-self: center; }
-  .outcome, .outcome:first-child { padding: 0; border-top: 0; }
   #check .section-head { max-width: none; }
   .js-pin#check .section-head { margin-bottom: 20px; }
   .js-pin#check .node { padding: 16px 24px; }
   .js-pin#check .pin-bar { margin-top: 20px; }
+}
+/* 결론은 "통과 시 발행" 하나만 크게 */
+.outcomes { justify-self: center; }
+.outcome.pass { align-items: center; gap: 16px; padding: 18px 32px 18px 24px; border: 0; border-radius: 20px;
+  background: rgba(139, 224, 166, 0.1); box-shadow: inset 0 0 0 1px rgba(139, 224, 166, 0.55), 0 0 40px -8px rgba(139, 224, 166, 0.45); }
+.outcome.pass .ic { width: 36px; height: 36px; flex: none; }
+.outcome.pass strong { font: var(--head-weight) 26px/1.25 var(--font-head); color: #C9F5D6; }
+.outcome.pass span.d { display: block; margin-top: 2px; }
+/* 낮은 화면: 고정 화면 한 장에 들어가게 프리즘과 결론을 조금 줄인다 */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .prism { height: 122px; }
+  .prism img { width: 98px; }
+  .outcome.pass { padding: 12px 28px 12px 20px; }
+  .outcome.pass strong { font-size: 22px; }
 }
