@@ -705,24 +705,13 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
   }
 }
 
-/* ===== 3중 점검 프리즘: 초안 한 줄기가 프리즘을 지나 세 점검으로 갈라진다 ===== */
-.flow { grid-template-columns: 1fr 232px 3fr; }
-/* 결론은 점검 카드 아래에 둔다. 스크롤 방향(아래)과 읽는 방향을 맞춘다 */
-@media (min-width: 1024px) {
-  .flow > .arrow { grid-column: 3; transform: rotate(90deg); }
-  .outcomes { grid-column: 3; grid-template-columns: 1fr 1fr; gap: 32px; }
-  .outcome, .outcome:first-child { padding: 0; border-top: 0; }
-  .flow { row-gap: 12px; }
-  /* 한 화면 높이에 들어가도록 제목을 한 줄로, 카드를 조금 낮게 */
-  #check .section-head { max-width: none; }
-  .js-pin#check .section-head { margin-bottom: 24px; }
-  .js-pin#check .node { padding: 18px 24px; }
-  .js-pin#check .pin-bar { margin-top: 24px; }
-}
-.prism { position: relative; align-self: stretch; min-height: 200px; display: grid; align-items: center; justify-items: start; padding-left: 20px; }
-.prism img { position: relative; width: 168px; height: auto; filter: brightness(1.1); }
+/* ===== 3중 점검 프리즘: 위에서 아래로. 초안 한 줄기가 프리즘을 지나 세 점검으로 갈라지고, 그 아래에 결론 ===== */
+.flow { grid-template-columns: 1fr; row-gap: 12px; }
+.flow > .node { justify-self: center; width: min(100%, 440px); }
+.flow > .arrow { justify-self: center; transform: rotate(90deg); }
+.prism { position: relative; height: 176px; display: grid; place-items: center; }
+.prism img { position: relative; width: 128px; height: auto; filter: brightness(1.1); }
 .beams { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.beams.tall { display: none; }
 .beams path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--beam); stroke-linecap: round; }
 .beams .core { stroke-width: 2; }
 .beams .spark { stroke: none; }
@@ -734,7 +723,7 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
 .beam.b2, .checks .node:nth-child(2) { --beam: #9FD6FF; }
 .beam.b3, .checks .node:nth-child(3) { --beam: #7F8DFF; }
 .checks .node .ic:first-child { color: var(--beam); }
-.checks .node { box-shadow: var(--lg-edge, var(--glass-shadow)), -22px 0 44px -22px var(--beam); }
+.checks .node { box-shadow: var(--lg-edge, var(--glass-shadow)), 0 -22px 44px -22px var(--beam); }
 .js-pin .beam[data-state="wait"] { opacity: 0.05; }
 .js-pin .checks .node[data-state="wait"] { box-shadow: var(--lg-edge, var(--glass-shadow)); }
 .js-pin .checks .node { transition: opacity 300ms var(--ease), background-color 300ms var(--ease), box-shadow 500ms var(--ease); }
@@ -742,10 +731,15 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
   .beams .spark { stroke: #fff; stroke-width: 2; stroke-dasharray: 10 60; animation: beam-flow 1.8s linear infinite; }
   @keyframes beam-flow { to { stroke-dashoffset: -70; } }
 }
-@media (max-width: 1023px) {
-  .flow { grid-template-columns: 1fr; }
-  .prism { min-height: 0; height: 176px; justify-items: center; padding-left: 0; }
-  .prism img { width: 128px; }
-  .beams.wide { display: none; }
-  .beams.tall { display: block; }
+/* 넓은 화면: 점검 세 장을 한 줄에 두어 빛 세 갈래가 하나씩 닿는다. 한 화면 높이에 들어가게 낮춘다 */
+@media (min-width: 1024px) {
+  .checks { grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .prism { height: 150px; }
+  .prism img { width: 116px; }
+  .outcomes { grid-template-columns: 1fr 1fr; gap: 32px; width: min(100%, 820px); justify-self: center; }
+  .outcome, .outcome:first-child { padding: 0; border-top: 0; }
+  #check .section-head { max-width: none; }
+  .js-pin#check .section-head { margin-bottom: 20px; }
+  .js-pin#check .node { padding: 16px 24px; }
+  .js-pin#check .pin-bar { margin-top: 20px; }
 }
