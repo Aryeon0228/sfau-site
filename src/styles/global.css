@@ -630,31 +630,28 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
 /* 유리 뒤에 비칠 것: 구획 바탕에 비스듬한 빛줄기와 번지는 빛. 유리 가장자리에서 이 빛이 휜다 */
 .section.ink, .reel.ink, .footer.ink {
   --edge: var(--ink);
+  /* 빛 띠: 가는 선 없이 넓고 흐린 띠만, 간격 · 폭 · 밝기를 제각각으로 둔다 */
   --lights:
-    linear-gradient(118deg, transparent 0 11%, rgba(157, 182, 255, 0.10) 11.2% 11.6%, transparent 12% 23%,
-      rgba(157, 182, 255, 0.05) 23% 27%, rgba(190, 208, 255, 0.22) 27.2% 27.5%, transparent 27.8% 41%,
-      rgba(110, 200, 255, 0.10) 41.2% 41.5%, transparent 42% 56%, rgba(157, 182, 255, 0.04) 56% 61%,
-      rgba(190, 208, 255, 0.20) 61.2% 61.5%, transparent 61.8% 74%, rgba(140, 150, 255, 0.12) 74.2% 74.6%, transparent 75% 88%,
-      rgba(157, 182, 255, 0.06) 88% 91%, rgba(190, 208, 255, 0.18) 91.2% 91.4%, transparent 91.8%),
-    radial-gradient(52% 44% at 12% 8%, rgba(72, 104, 255, 0.34), transparent 72%),
-    radial-gradient(46% 40% at 92% 62%, rgba(56, 176, 255, 0.20), transparent 72%),
-    radial-gradient(40% 36% at 30% 96%, rgba(120, 96, 255, 0.20), transparent 72%);
+    linear-gradient(118deg, transparent 0 6%, rgba(157, 182, 255, 0.045) 13%, transparent 19% 34%,
+      rgba(150, 190, 255, 0.06) 39%, rgba(190, 208, 255, 0.09) 40.5%, transparent 47% 71%,
+      rgba(140, 160, 255, 0.04) 80%, transparent 93%),
+    radial-gradient(52% 44% at 12% 8%, rgba(72, 104, 255, 0.30), transparent 72%),
+    radial-gradient(46% 40% at 92% 62%, rgba(56, 176, 255, 0.17), transparent 72%),
+    radial-gradient(40% 36% at 30% 96%, rgba(120, 96, 255, 0.16), transparent 72%);
 }
 .section:not(.ink) {
-  --edge: var(--surface);
+  --edge: var(--ink);
   --lights:
-    linear-gradient(118deg, transparent 0 14%, rgba(86, 120, 255, 0.07) 14.2% 14.6%, transparent 15% 33%,
-      rgba(86, 120, 255, 0.04) 33% 38%, rgba(86, 120, 255, 0.12) 38.2% 38.5%, transparent 38.8% 58%,
-      rgba(60, 170, 255, 0.08) 58.2% 58.6%, transparent 59% 79%, rgba(86, 120, 255, 0.04) 79% 83%, rgba(86, 120, 255, 0.12) 83.2% 83.5%, transparent 83.8%),
-    radial-gradient(50% 42% at 8% 12%, rgba(96, 130, 255, 0.20), transparent 72%),
-    radial-gradient(44% 40% at 94% 78%, rgba(70, 180, 255, 0.16), transparent 72%),
+    linear-gradient(122deg, transparent 0 22%, rgba(120, 150, 255, 0.05) 27%, rgba(150, 180, 255, 0.075) 28.5%, transparent 36% 58%,
+      rgba(86, 140, 255, 0.04) 69%, transparent 79% 86%, rgba(120, 150, 255, 0.035) 92%, transparent 99%),
+    radial-gradient(50% 42% at 8% 12%, rgba(96, 130, 255, 0.18), transparent 72%),
+    radial-gradient(44% 40% at 94% 78%, rgba(70, 180, 255, 0.14), transparent 72%),
     linear-gradient(transparent, transparent); /* 층 수를 잉크 구획과 맞춘다 */
 }
-.section.subtle { --edge: var(--surface-subtle); }
 /* 구획 위아래 끝에서 빛이 바탕색으로 잦아든다. 빛줄기가 경계에서 뚝 끊기지 않는다 */
 .section.ink, .section:not(.ink), .reel.ink, .footer.ink {
   background-image:
-    linear-gradient(to bottom, var(--edge) 0, transparent 220px, transparent calc(100% - 220px), var(--edge) 100%),
+    linear-gradient(to bottom, var(--edge) 0 72px, transparent 420px, transparent calc(100% - 420px), var(--edge) calc(100% - 72px) 100%),
     var(--lights);
 }
 /* 다크 모드: 모든 구획이 같은 어두운 색으로 잦아들어 서로 이어진다 */
