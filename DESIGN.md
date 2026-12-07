@@ -162,3 +162,11 @@ A silver metal balance scale on a deep navy background makes exactly one full, s
 ```text
 A single solid triangular glass prism, equilateral, standing upright and seen straight from the front so it reads as a clean triangle with slight three-quarter depth, centered with generous empty margin, on a pure solid black background (#000000). Thick crystal-clear optical glass, polished beveled edges, crisp bright specular highlights along the left edges from a key light at the upper left, cool icy blue and soft ivory internal reflections, subtle refraction and faint caustics inside the glass. No light beams, no rainbow, no floor, no reflection surface, no shadow, no props. Photorealistic premium 3D product render, minimal, calm. No text, no letters, no logos, no gold, no yellow.
 ```
+
+## 쥬스 시안에서 가져온 것 (2026-12-07)
+
+- 쥬스(tryjuice.ai)로 개선안 한 장을 뽑아 `시안/juice-개선안-1.html` 에 두었다. 김소연 님 의견: AI 캐릭터만 빼면 디자인이 괜찮다
+- 가져온 것: 첫 화면 아래 세 기둥 띠(`Pillars.astro`), 시작 네 단계의 작은 화면 그림(`Start.astro` 의 `.mini`, 설명용이고 실제 화면이 아니다)
+- 가져오지 않은 것: 생성된 인물 그림, 청록 버튼, 쥬스가 지어낸 내용(7일 체험, 30분, 3D 캐릭터 기능)
+- 첫 화면 (김소연 님: 쥬스 시안의 첫 화면 구성과 색감은 마음에 든다, 들어간 그림은 절대 쓰면 안 된다): 가운데 문구 · 버튼 두 개 → 둥근 액자 안의 저울 영상 → 양옆에 떠 있는 유리 창 두 개(추천 주제, 발행 전 점검. 설명용 그림). 전체 화면 영상 배경과 큰 SFAU 글자는 뺐다
+- 색감: 첫 화면 바탕은 오른쪽 위에서 번지는 청록빛 남색(#132C40 → #102C48 → #0E1522). 주 버튼은 청록 #00C4DE 에 짙은 글자 #04141B. 생성된 인물 그림은 쓰지 않는다

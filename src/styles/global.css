@@ -755,3 +755,86 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.2; }
   .outcome.pass { padding: 12px 28px 12px 20px; }
   .outcome.pass strong { font-size: 22px; }
 }
+
+/* ===== 첫 화면 아래 세 기둥 (쥬스 시안에서 가져온 구성) ===== */
+.pillars { padding: 56px 0 24px; }
+.pillar-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+.pillar-list li { display: grid; justify-items: center; gap: 6px; }
+.pillar-ic { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; color: var(--ink-accent);
+  background: var(--glass-fill), rgba(26, 36, 68, 0.7); box-shadow: var(--glass-shadow); }
+.pillar-list strong { font: var(--head-weight) 20px/1.35 var(--font-head); }
+.pillar-list .d { font-size: 14px; color: var(--on-ink-muted); }
+@media (max-width: 767px) {
+  .pillars { padding: 40px 0 8px; }
+  .pillar-list { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ===== 시작 네 단계: 단계마다 작은 화면 그림 (설명용, 실제 화면 아님) ===== */
+.start .mini { grid-column: 1 / -1; height: 124px; margin-bottom: 8px; padding: 14px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  background: rgba(8, 12, 24, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); font-size: 13px; color: var(--on-ink-muted); }
+.mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); }
+.mini-row b { font-weight: 600; color: var(--ink-accent); }
+.start .mini .ic { margin: 0; color: #8BE0A6; }
+.mini-bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
+.mini-bar span { display: block; width: 68%; height: 100%; border-radius: 2px; background: var(--ink-accent); }
+.mini.mini-pics { flex-direction: row; align-items: center; justify-content: center; gap: 10px; }
+.mini-pics img { height: 96px; width: auto; border-radius: 6px; }
+
+/* 스크롤 연출로 커지는 제목이 화면 옆으로 2px 넘치지 않게 */
+html, body { overflow-x: clip; }
+
+/* ===== 첫 화면 (쥬스 시안의 구성 · 색감): 가운데 문구, 그 아래 액자 안의 저울 영상과 떠 있는 유리 창 ===== */
+.hero { height: auto; min-height: 0; padding: 136px 24px 0; display: grid; justify-items: center; overflow: clip;
+  background: radial-gradient(circle at 75% 15%, #132C40 0%, #102C48 25%, #0E1522 55%, var(--ink) 100%); }
+.hero.ink::before, .hero.ink::after { content: none; }
+.hero-copy { position: static; max-width: 880px; margin: 0; text-align: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 6px 16px 6px 8px; border-radius: 999px; font-size: 13px; color: var(--on-ink-muted);
+  background: rgba(23, 32, 46, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.hero-badge .tag { padding: 2px 8px; border-radius: 8px; font-weight: 700; font-size: 12px; color: #BFEFF7; background: linear-gradient(135deg, #17485F, #123A5C); }
+.hero h1 { font-size: clamp(40px, 5.4vw, 72px); line-height: 1.12; }
+.hero .lead { max-width: 640px; margin-left: auto; margin-right: auto; color: var(--on-ink-muted); }
+.hero-actions { justify-content: center; gap: 12px; }
+.btn-ghost { gap: 8px; height: 52px; color: var(--on-ink); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.btn-ghost .ic { transition: transform 200ms var(--ease); }
+.btn-ghost:hover .ic { transform: translateX(3px); }
+
+.hero-stage { position: relative; width: min(100%, 920px); margin-top: 64px; }
+.hero-frame { aspect-ratio: 16 / 9; border-radius: 28px 28px 0 0; overflow: hidden; background: #0A1020;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 120px -30px rgba(0, 196, 222, 0.25);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+.hero-frame .hero-bg { position: static; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 50%; }
+.hero-widget { position: absolute; display: grid; gap: 8px; width: 264px; padding: 16px; border-radius: 20px; font-size: 13px; color: var(--on-ink);
+  background: var(--glass-fill), rgba(18, 26, 44, 0.72); box-shadow: var(--glass-shadow); }
+.hero-widget.left { left: -72px; bottom: 22%; }
+.hero-widget.right { right: -72px; bottom: 14%; width: 232px; }
+.w-title { font-size: 12px; font-weight: 600; color: var(--on-ink-muted); }
+.w-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.w-row.pick { background: rgba(0, 196, 222, 0.14); box-shadow: inset 0 0 0 1px rgba(92, 215, 233, 0.5); }
+.w-row .ic { color: var(--ink-accent); }
+.w-row .ok { margin-left: auto; color: #8BE0A6; }
+
+/* 누르는 주 버튼은 청록 (쥬스 시안의 색) */
+.btn-primary, .ink .btn-primary { background: #00C4DE; color: #04141B; box-shadow: inset 0 0 0 1px #5CD7E9; }
+.btn-primary:hover, .ink .btn-primary:hover { background: #3AD6EC; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes depth-far { to { transform: scale(1.14); } }
+    .hero-widget.left { animation: depth-w1 linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero-widget.right { animation: depth-w2 linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    @keyframes depth-w1 { to { transform: translateY(-90px); } }
+    @keyframes depth-w2 { to { transform: translateY(-150px); } }
+  }
+}
+@media (max-width: 1100px) {
+  .hero-widget.left { left: -8px; }
+  .hero-widget.right { right: -8px; }
+}
+@media (max-width: 767px) {
+  .hero { padding: 112px 16px 0; }
+  .hero-stage { margin-top: 40px; }
+  .hero-frame { border-radius: 20px 20px 0 0; }
+  .hero-widget { display: none; }
+  .pillars { padding-top: 32px; }
+}

@@ -1,13 +1,28 @@
 <section class="hero ink">
-  <video class="hero-bg" src={`${import.meta.env.BASE_URL}assets/video/hero-scale.mp4`} poster={`${import.meta.env.BASE_URL}assets/img/hero-scale.jpg`} muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <p class="hero-mark" aria-hidden="true">SFAU</p>
   <div class="hero-copy">
-    <h1>이제 안심하고<br>쓰세요</h1>
+    <p class="hero-badge"><span class="tag">AI</span>전문직 사무소 전용</p>
+    <h1>이제 안심하고 쓰세요</h1>
     <p class="lead">판례 · 법령 · 기존 포스팅 3중 점검으로 오류율 제로.<br>20년 전문직 출신 대표가 직접 만든 전문직 전용 SNS 자동화입니다.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#contact">도입 상담 신청</a>
+      <a class="btn btn-ghost" href="#examples">결과물 보기<span class="ic s20 ic-arrow_forward"></span></a>
     </div>
   </div>
-  <a class="glass-link" href="#examples">결과물 보기<span class="orb"><span class="ic s20 ic-arrow_forward"></span></span></a>
+  <div class="hero-stage">
+    <div class="hero-frame">
+      <video class="hero-bg" src={`${import.meta.env.BASE_URL}assets/video/hero-scale.mp4`} poster={`${import.meta.env.BASE_URL}assets/img/hero-scale.jpg`} muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    </div>
+    <!-- 떠 있는 창은 설명용 그림이다. 실제 프로그램 화면이 아니다 -->
+    <div class="hero-widget left" aria-hidden="true">
+      <span class="w-title">이번 주 추천 주제</span>
+      <span class="w-row pick"><span class="ic s20 ic-trending_up"></span>육아휴직 급여, 달마다 달라요</span>
+      <span class="w-row"><span class="ic s20 ic-trending_up"></span>연차수당 계산법</span>
+    </div>
+    <div class="hero-widget right" aria-hidden="true">
+      <span class="w-title">발행 전 점검</span>
+      <span class="w-row"><span class="ic s20 ic-balance"></span>법령<span class="ic s20 ic-check_circle ok"></span></span>
+      <span class="w-row"><span class="ic s20 ic-gavel"></span>판례<span class="ic s20 ic-check_circle ok"></span></span>
+      <span class="w-row"><span class="ic s20 ic-article"></span>기존 포스팅<span class="ic s20 ic-check_circle ok"></span></span>
+    </div>
+  </div>
 </section>

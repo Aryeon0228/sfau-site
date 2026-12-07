@@ -2,7 +2,7 @@
 // 판마다 크기에 맞는 굴절 지도(가장자리일수록 많이 휘는 그림)를 그려 SVG 필터로 만들고 backdrop-filter 에 건다.
 // 크롬 계열에서만 된다. 사파리 · 파이어폭스는 CSS 유리(흐림 + 빛 고리)가 그대로 보인다.
 
-const TARGETS = '.brand, .nav, .menu-btn, .glass-link, .draft-bar, .node, .result, .looks, .ex-block, .price-main, .price-list, .start li, .faq details, .form';
+const TARGETS = '.brand, .nav, .menu-btn, .glass-link, .hero-widget, .btn-ghost, .draft-bar, .node, .result, .looks, .ex-block, .price-main, .price-list, .start li, .faq details, .form';
 const NS = 'http://www.w3.org/2000/svg';
 
 // 둥근 사각형 판의 굴절 지도. 빨강 = 가로로 휘는 양, 초록 = 세로로 휘는 양 (128 이 0)
