@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const JOBS = ['노무', '법률', '세무 · 회계', '의료', '광고 대행', '기타'];
+const JOBS = ['노무', '법률', '광고 대행', '기타'];
 
 // 상담 신청. 접수처가 정해지면 submit 안에서 보낸다.
 export default function ContactForm() {

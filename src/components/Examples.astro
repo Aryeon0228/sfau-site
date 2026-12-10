@@ -1,5 +1,13 @@
 ---
 import Player from './Player.jsx';
+
+// 실제 게시물 주소. 빈 칸으로 두면 화면에 빈 자리로 나온다.
+// 영상은 유튜브 임베드 주소 (https://www.youtube.com/embed/…), 블로그는 글 주소를 넣는다.
+const videos = ['', ''];   // [영상 URL 1], [영상 URL 2]
+const posts = ['', ''];    // [블로그 URL 1], [블로그 URL 2]
+// 프로그램 실제 화면 캡처. public/assets/img/ 에 넣고 파일 이름을 적는다. 예: 'screen-1.jpg'
+const screens = ['', '', ''];
+const base = import.meta.env.BASE_URL;
 ---
 <section class="section ink" id="examples">
   <div class="wrap">
@@ -32,6 +40,40 @@ import Player from './Player.jsx';
             <img src={`${import.meta.env.BASE_URL}assets/img/card-05.jpg`} alt="블로그 이미지 질문 4" loading="lazy">
           </div>
         </div>
+      </div>
+    </div>
+    <div class="proof">
+      <div class="ex-block">
+        <h3><span class="ic ic-movie"></span>실제 업로드 영상</h3>
+        <div class="slots two">
+          {videos.map((url, i) => url
+            ? <div class="slot video"><iframe src={url} title={`실제 업로드 영상 ${i + 1}`} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+            : <div class="slot video empty"><span class="ic ic-movie"></span><span>영상 {i + 1}</span></div>)}
+        </div>
+      </div>
+      <div class="ex-block">
+        <h3><span class="ic ic-article"></span>실제 블로그 글</h3>
+        <div class="slots two">
+          {posts.map((url, i) => url
+            ? <a class="slot link" href={url} target="_blank" rel="noopener"><span class="ic ic-article"></span><span>블로그 글 {i + 1} 보기</span><span class="ic s20 ic-arrow_forward"></span></a>
+            : <div class="slot link empty"><span class="ic ic-article"></span><span>블로그 글 {i + 1}</span></div>)}
+        </div>
+      </div>
+      <div class="ex-block wide">
+        <h3><span class="ic ic-computer"></span>프로그램 화면</h3>
+        <div class="slots three">
+          {screens.map((file, i) => file
+            ? <img class="slot shot" src={`${base}assets/img/${file}`} alt={`프로그램 화면 ${i + 1}`} loading="lazy">
+            : <div class="slot shot empty"><span class="ic ic-computer"></span><span>화면 {i + 1}</span></div>)}
+        </div>
+      </div>
+      <div class="ex-block wide">
+        <h3><span class="ic ic-fact_check"></span>발행 전 승인 · 확인</h3>
+        <ol class="approve">
+          <li><span class="n num">1</span><span><strong>알림 확인</strong><span class="d">글과 영상이 준비되면 알림으로 알려 줍니다.</span></span></li>
+          <li><span class="n num">2</span><span><strong>내용 검토</strong><span class="d">3중 점검 결과와 본문 · 영상을 직접 확인합니다.</span></span></li>
+          <li><span class="n num">3</span><span><strong>발행 승인</strong><span class="d">승인한 콘텐츠만 채널에 올라갑니다.</span></span></li>
+        </ol>
       </div>
     </div>
   </div>
