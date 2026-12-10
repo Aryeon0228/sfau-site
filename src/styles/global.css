@@ -640,6 +640,9 @@ footer p {
 .ic-upload {
   --icon: url(/assets/icons/upload.svg);
 }
+.ic-fact_check {
+  --icon: url(/assets/icons/fact_check.svg);
+}
 .ic-movie {
   --icon: url(/assets/icons/movie.svg);
 }
