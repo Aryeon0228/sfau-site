@@ -1,30 +1,358 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Pillars from '../components/Pillars.astro';
-import Story from '../components/Story.astro';
-import Flow from '../components/Flow.astro';
-import Examples from '../components/Examples.astro';
-import Price from '../components/Price.astro';
-import Faq from '../components/Faq.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import Player from '../components/Player.jsx';
+import ContactForm from '../components/ContactForm.jsx';
+
+// 실제 게시물 주소. 빈 칸이면 화면에 나오지 않는다.
+// 영상은 유튜브 임베드 주소 (https://www.youtube.com/embed/…), 블로그는 글 주소를 넣는다.
+const videos = ['', ''];   // [영상 URL 1], [영상 URL 2]
+const posts = ['', ''];    // [블로그 URL 1], [블로그 URL 2]
+// 프로그램 실제 화면 캡처. public/assets/img/ 에 넣고 파일 이름을 적는다. 예: 'screen-1.jpg'
+const screens = ['', '', ''];
+const hasVideos = videos.some(Boolean), hasPosts = posts.some(Boolean), hasScreens = screens.some(Boolean);
+const base = import.meta.env.BASE_URL;
 ---
 <Base
-  title="SFAU | 노무 · 법률 사무소 전용 SNS 자동화"
-  description="주제만 입력하면 블로그 글과 숏폼 영상을 만들고, 판례 · 법령 · 기존 포스팅을 점검한 뒤 SNS에 자동 업로드하는 노무 · 법률 사무소 전용 프로그램입니다."
+  title="SFAU — 노무·법률 사무소 전용 SNS 자동화"
+  description="주제만 입력하면 블로그 글과 숏폼 영상을 만들고, 판례·법령·기존 포스팅을 점검한 뒤 SNS에 자동 업로드합니다. 노무·법률 사무소 전용."
 >
-  <Header />
-  <main>
-    <Hero />
-    <Pillars />
-    <Examples />
-    <Flow />
-    <Story />
-    <Price />
-    <Faq />
-    <Contact />
-  </main>
-  <Footer />
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#top"><span class="word">SFAU</span><small>SNS AUTOMATION FOR LAWYERS</small></a>
+    <span class="logo-for">노무·법률 사무소 전용</span>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="#how">제품 소개</a><a href="#samples">주요 기능</a><a href="#verify">점검 시스템</a>
+      <a href="#story">도입 사례</a><a href="#price">요금 안내</a>
+    </nav>
+    <a class="btn btn-navy btn-sm" href="#contact">도입 상담 신청 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<!-- ═══ HERO — calm ivory / deep-navy serif ═══ -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">SFAU · 노무사 · 변호사 전용 SNS 자동화</p>
+      <h1>정확한 글은,<br>조용히 <span class="u">신뢰</span>가 됩니다</h1>
+      <p class="lede">주제만 입력하면 블로그 글과 숏폼 영상을 만들고,
+        판례·법령을 점검한 뒤 SNS에 자동 업로드합니다. 노무·법률 사무소 전용.</p>
+      <div class="cta-row">
+        <a class="btn btn-navy" href="#contact">도입 상담 신청 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#samples"><span class="play-ic" aria-hidden="true">▶</span>무료 데모 영상 보기</a>
+      </div>
+      <div class="hero-checks">
+        <span class="ck"><i>✓</i>판례</span><span class="sep">·</span>
+        <span class="ck"><i>✓</i>법령</span><span class="sep">·</span>
+        <span class="ck"><i>✓</i>기존 포스팅</span>
+        <span class="sum">3중 점검</span>
+      </div>
+      <div class="hero-channels">
+        <span>네이버 블로그</span><span>유튜브 쇼츠</span><span>인스타그램 릴스</span><span>자동 업로드</span>
+      </div>
+      <p class="hero-note">점검을 통과하지 못하면 <b>발행하지 않습니다.</b> 왜 막혔는지 이유를 알려드립니다.</p>
+    </div>
+
+    <div class="visual-wrap">
+      <div class="aud-row">
+        <span>예시 업종</span>
+        <div class="aud" role="tablist" aria-label="업종 선택">
+          <button role="tab" aria-selected="true" data-aud="labor">노무사</button>
+          <button role="tab" aria-selected="false" data-aud="law">변호사</button>
+        </div>
+      </div>
+
+      <div class="visual" aria-label="SFAU 결과물 구성 예시">
+        <article class="shorts-card">
+          <svg class="scales top" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="60" cy="14" r="4"/><path d="M60 18v68M42 96h36M60 86l-10 10M60 86l10 10M16 30h88"/>
+            <path d="M22 30L9 56M22 30l13 26M8 56a14 8 0 0 0 28 0"/>
+            <path d="M98 30L85 56M98 30l13 26M84 56a14 8 0 0 0 28 0"/>
+          </svg>
+          <span class="shorts-tag">SHORTS · 0:42</span>
+          <h3 id="m-topic">부당해고, 무엇을 확인해야 할까요?</h3>
+          <div class="rule"></div>
+          <p class="sub-line" id="m-short">실직 기간 중 꼭 알아야 할 3가지</p>
+          <div class="shorts-play" aria-hidden="true">▶</div>
+          <svg class="scales" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="60" cy="14" r="4"/><path d="M60 18v68M42 96h36M60 86l-10 10M60 86l10 10M16 30h88"/>
+            <path d="M22 30L9 56M22 30l13 26M8 56a14 8 0 0 0 28 0"/>
+            <path d="M98 30L85 56M98 30l13 26M84 56a14 8 0 0 0 28 0"/>
+          </svg>
+          <div class="shorts-progress">
+            <div class="bar"><i></i></div>
+            <div class="times"><span>0:12 / 0:42</span>
+              <span class="sp" aria-hidden="true"><span>♡</span><span>◯</span><span>↗</span></span></div>
+          </div>
+          <div class="shorts-foot"><span class="mini">SFAU</span>노무·법률
+            <span class="publish" id="publish">자동 업로드 완료</span></div>
+        </article>
+
+        <article class="blog-mini">
+          <div class="reserve"><span class="ric" aria-hidden="true">▤</span>
+            <span><b>예약 발행</b><span>오늘 10:00</span></span></div>
+          <span class="blog-tag">BLOG · 네이버 블로그</span>
+          <h3 id="m-blog">[근로기준법] 부당해고 구제신청, 기한과 절차를 한눈에</h3>
+          <p class="blog-meta" id="m-blog-sub">노무·법률 정보 · 3분 읽기</p>
+          <div class="blog-skel" aria-hidden="true">
+            <div class="doc-box">§</div>
+            <div class="skel-lines"><i></i><i></i><i></i></div>
+          </div>
+          <div class="blog-tags" id="m-topic-sub">
+            <span>#부당해고</span><span>#구제신청</span><span>#근로기준법</span>
+          </div>
+          <div class="checks-box">
+            <p class="checks-title">3중 점검 완료 <span class="ok">✓</span></p>
+            <div id="checks">
+              <div class="check"><span class="ic">✓</span>
+                <span class="tx"><b>판례 점검</b><small id="c2">사건번호 실재 확인</small></span>
+                <span class="pill">확인 완료</span></div>
+              <div class="check"><span class="ic">✓</span>
+                <span class="tx"><b>법령 점검</b><small id="c1">근로기준법 제23조 등</small></span>
+                <span class="pill">확인 완료</span></div>
+              <div class="check"><span class="ic">✓</span>
+                <span class="tx"><b>기존 포스팅 점검</b><small>중복·표현 검토 완료</small></span>
+                <span class="pill">확인 완료</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <button class="replay" id="replay" type="button">점검 과정 다시 보기</button>
+      <p class="visual-cap">화면 구성을 보여 주는 예시입니다. 실제 프로그램 화면이 아닙니다.</p>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <b>자동 업로드 채널</b><span>네이버 블로그</span><span>유튜브 쇼츠</span><span>인스타그램 릴스</span><span>틱톡</span><span>네이버 클립</span>
+</div></div>
+
+<!-- ═══ PROBLEM ═══ -->
+<section>
+  <div class="wrap">
+    <div class="kicker">왜 전문직 전용인가</div>
+    <h2>일반 AI 글쓰기와<br>다른 점은 하나입니다. 확인.</h2>
+    <p class="sub">노무·법률 글은 조문 하나, 사건번호 하나만 틀려도 상담 문의가 아니라
+      신뢰 문제로 돌아옵니다. 그래서 SFAU는 쓰는 일보다 확인하는 일에 더 공을 들였습니다.</p>
+    <div class="pains">
+      <div class="pain"><div class="n">01</div><h3>없는 판례를 지어냅니다</h3>
+        <p>일반 AI는 그럴듯한 사건번호를 만들어 냅니다. SFAU는 확인되지 않은 판례는 글에 싣지 않습니다.</p></div>
+      <div class="pain"><div class="n">02</div><h3>숫자가 원문에 없습니다</h3>
+        <p>기간·금액·비율이 시행 중인 조문 원문에 실제로 있는지 대조합니다. 없으면 발행이 막힙니다.</p></div>
+      <div class="pain"><div class="n">03</div><h3>내 글과 겹칩니다</h3>
+        <p>검색 상위 글, 그리고 전에 올린 내 글과 조문·숫자가 겹치는지 봅니다. 같은 글의 반복 발행을 막습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VERIFY ═══ -->
+<section class="verify" id="verify">
+  <div class="wrap">
+    <div class="kicker">점검 시스템 · 3중 점검</div>
+    <h2>판례 · 법령 · 기존 포스팅,<br>세 번 확인하고 발행합니다</h2>
+    <p class="sub">각 점검을 눌러 보세요. 무엇과 대조하는지, 어떤 경우에 발행이 막히는지 보여드립니다.</p>
+
+    <div class="vtabs" role="tablist" aria-label="점검 종류">
+      <button class="vtab" role="tab" aria-selected="true" data-v="0"><span class="vn">01</span><b>법령 점검</b>
+        <p>국가법령정보센터 조문 원문과 대조합니다.</p></button>
+      <button class="vtab" role="tab" aria-selected="false" data-v="1"><span class="vn">02</span><b>판례 점검</b>
+        <p>글에 나온 사건번호가 실제 판례인지 확인합니다.</p></button>
+      <button class="vtab" role="tab" aria-selected="false" data-v="2"><span class="vn">03</span><b>기존 포스팅 점검</b>
+        <p>검색 상위 글·내 기존 글과 겹치는지 봅니다.</p></button>
+    </div>
+
+    <div class="vdetail">
+      <div>
+        <h3 id="v-title">법령 점검</h3>
+        <p id="v-desc">시행 중인 조문인지, 글에 적힌 기간·금액·비율이 원문에 실제로 있는지를
+          국가법령정보센터의 조문 원문과 한 줄씩 대조합니다.</p>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="example bad"><b>✕ 이렇게 되면 발행이 막힙니다</b><span id="v-bad">원문에 없는 금액이나, 이미 개정된 조문을 근거로 쓴 경우</span></div>
+        <div class="example good"><b>✓ 통과하면</b><span id="v-good">근거 조항이 글에 함께 표시된 상태로 발행됩니다.</span></div>
+      </div>
+    </div>
+
+    <div class="gate"><b>발행 원칙</b>
+      <span>점검을 통과한 콘텐츠만 발행합니다. 오류가 의심되면 발행하지 않고, 어느 점검에서
+      왜 막혔는지 원인을 알려드립니다. “오류율 제로” 같은 약속은 하지 않습니다.</span></div>
+  </div>
+</section>
+
+<!-- ═══ HOW ═══ -->
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">제품 소개 · 자동화 흐름</div>
+    <h2>주제 선정부터 업로드까지 자동,<br>대표님은 결과만 확인하면 됩니다</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>주제 추천</h3>
+        <p>네이버·유튜브 검색 흐름을 매주 반영해 상위 노출에 유리한 주제를 고릅니다. 직접 입력도 됩니다.</p></div>
+      <div class="step"><div class="n">2</div><h3>글·영상 생성</h3>
+        <p>조문 원문을 먼저 읽은 뒤 블로그 글과 9:16 숏폼 대본을 씁니다. 내레이션과 자막까지 만듭니다.</p></div>
+      <div class="step"><div class="n">3</div><h3>3중 점검</h3>
+        <p>법령·판례·기존 포스팅과 대조합니다. 하나라도 걸리면 발행하지 않고 이유를 알려드립니다.</p></div>
+      <div class="step"><div class="n">4</div><h3>자동 업로드</h3>
+        <p>정해 둔 시간에 블로그·유튜브·인스타그램·틱톡·네이버 클립으로 올립니다.</p></div>
+    </div>
+    <div class="approve"><b>승인 방식</b>
+      <span>알림 확인</span><i>→</i><span>내용 검토</span><i>→</i><span>발행 승인</span>
+      <span style="border:0;background:none;color:var(--mut);font-weight:500">원할 때는 직접 발행할 수도 있습니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SAMPLES ═══ -->
+<section class="samples" id="samples">
+  <div class="wrap">
+    <div class="kicker">주요 기능 · 결과물</div>
+    <h2>직접 보고 판단하세요</h2>
+    <p class="sub">블로그 글은 구성 예시이고, 영상과 블로그 이미지는 노무법인 권리 계정용으로 프로그램이 만든 것입니다.</p>
+    <div class="sample-grid">
+      <div>
+        <div class="blog-card">
+          <div class="blog-head"><small>네이버 블로그 · 자동 발행 예시</small>
+            <h3>육아휴직 급여, 첫 3개월과 그 이후가 다릅니다</h3></div>
+          <div class="blog-body">
+            <p>육아휴직 급여는 휴직 기간 내내 같은 금액이 아닙니다. 기간에 따라
+              산정 방식이 달라지므로, 신청 전에 본인 구간을 먼저 확인해야 합니다.</p>
+            <div class="lawbox"><b>근거</b> · 고용보험법 관련 조항 원문과 대조 완료.
+              금액·기간 수치는 시행 중인 조문 기준으로 표기했습니다.</div>
+          </div>
+        </div>
+        <p class="sample-cap">글마다 근거 조항이 표시됩니다. 숫자가 원문과 다르면 발행 자체가 막힙니다.</p>
+        <div class="thumbs">
+          {[['01', '실업급여 자진신고 표지'], ['02', '자진신고하면 뭐가 달라질까?'], ['03', '언제 해야 인정될까?'], ['04', '받은 돈은 어떻게 될까?'], ['05', '신고 전에 무엇부터?']].map(([n, alt]) =>
+            <img src={`${base}assets/img/card-${n}.jpg`} width="540" height="540" loading="lazy" alt={alt}>)}
+        </div>
+        <p class="sample-cap">블로그 글에 함께 들어가는 연결 이미지 5장입니다.</p>
+      </div>
+      <div>
+        <Player client:load />
+        <p class="sample-cap">움직임 프리셋 22종(숫자 굴리기·도장·저울 등)과 배경 장면을 주제에 맞게 골라 깔아줍니다.</p>
+      </div>
+    </div>
+    {(hasVideos || hasPosts || hasScreens) && (
+      <div class="real">
+        {hasVideos && <div><h3>실제 업로드 영상</h3><div class="real-row">
+          {videos.filter(Boolean).map((url, i) => <div class="real-video"><iframe src={url} title={`실제 업로드 영상 ${i + 1}`} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>)}
+        </div></div>}
+        {hasPosts && <div><h3>실제 블로그 글</h3><div class="real-row">
+          {posts.filter(Boolean).map((url, i) => <a class="real-link" href={url} target="_blank" rel="noopener">블로그 글 {i + 1} 보기 <span aria-hidden="true">→</span></a>)}
+        </div></div>}
+        {hasScreens && <div><h3>프로그램 화면</h3><div class="real-row three">
+          {screens.filter(Boolean).map((file, i) => <img class="real-shot" src={`${base}assets/img/${file}`} alt={`프로그램 화면 ${i + 1}`} loading="lazy">)}
+        </div></div>}
+      </div>
+    )}
+  </div>
+</section>
+
+<!-- ═══ PRICE ═══ -->
+<section id="price">
+  <div class="wrap">
+    <div class="kicker">요금 안내</div>
+    <h2>숨은 비용까지,<br>먼저 다 보여드립니다</h2>
+    <div class="price-grid">
+      <div class="price-card">
+        <small>365일 이용권</small>
+        <div class="price">990,000원</div>
+        <small>하루 2,700원꼴 · 부가세 포함 여부는 상담 시 안내</small>
+        <ul>
+          <li>블로그 글 + 숏폼 영상 자동 생성·업로드</li>
+          <li>판례·법령·기존 포스팅 3중 점검</li>
+          <li>윈도우 PC 1대 · 계정 1개 기준</li>
+          <li>노무·법률 사무소 전용</li>
+        </ul>
+        <a class="btn btn-navy" href="#contact" style="margin-top:28px">도입 상담 신청 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="cost-card">
+        <h3>AI 비용은 따로 듭니다</h3>
+        <p>블로그 글 1편에 AI 비용 약 350원, 영상 내레이션 비용이 별도로 과금됩니다.
+          발행량을 넣어 월 예상 비용을 직접 계산해 보세요.</p>
+        <div class="calc">
+          <label for="posts">월 블로그 발행 <output id="posts-out">20편</output></label>
+          <input type="range" id="posts" min="4" max="60" step="2" value="20">
+          <div class="calc-out">월 예상 AI 비용 약 <b id="cost-out">7,000원</b> 별도
+            <span style="color:var(--mut);font-size:13px">(글 생성 기준 · 내레이션 제외)</span></div>
+        </div>
+        <p class="fine">· 윈도우 PC 전용입니다. 맥은 지원하지 않습니다.<br>
+          · 예약 생성은 프로그램이 켜져 있을 때만 동작합니다.<br>
+          · 갱신·환불 규정은 계약 전 문서로 안내드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STORY ═══ -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="kicker">도입 사례 · 만든 사람</div>
+    <h2>대표가 자기 사무소에서 먼저<br>쓰고 확인한 결과입니다</h2>
+    <div class="quote">
+      <p>“기존 자동화의 오류 때문에 이미지 손상이 컸습니다.
+        직접 써 보고 만족해서, 전문직 전용으로 내놓습니다.”</p>
+      <div class="who"><div class="avatar">이</div>
+        <div><b>이관수 대표노무사</b><span>노무법인 권리 · SFAU 개발 · 20년 전문직 출신</span></div></div>
+      <p class="honest">위 후기는 프로그램을 만든 대표 본인의 후기입니다. 도입 사무소의 독립 사례는
+        확보되는 대로 이 자리에 추가하겠습니다. 근거 없는 성장 수치로 설득하지 않겠습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">자주 묻는 질문</div>
+    <h2>도입 전에 확인하세요</h2>
+    <div class="faq">
+      <details><summary>어떤 사무소가 쓸 수 있나요?</summary>
+        <div class="a">지금은 노무·법률 사무소 전용입니다. 판례·법령 점검 로직이 이 업종에 맞춰져 있기 때문입니다.</div></details>
+      <details><summary>점검에서 걸리면 어떻게 되나요?</summary>
+        <div class="a">발행하지 않습니다. 어느 점검에서 왜 막혔는지 원인을 알려드리므로,
+          내용을 고쳐 다시 발행할 수 있습니다.</div></details>
+      <details><summary>PC를 계속 켜둬야 하나요?</summary>
+        <div class="a">예약 생성은 프로그램이 켜져 있을 때만 동작합니다. 윈도우 PC 1대·계정 1개 기준이며,
+          맥은 지원하지 않습니다.</div></details>
+      <details><summary>이용권 외에 비용이 또 드나요?</summary>
+        <div class="a">블로그 글 1편에 AI 비용 약 350원, 영상 내레이션 비용이 별도로 과금됩니다.
+          월 20편 기준 약 7,000원 수준입니다. 위 가격 섹션에서 직접 계산해 볼 수 있습니다.</div></details>
+      <details><summary>변호사·노무사 광고 규정 검토는 어떻게 하나요?</summary>
+        <div class="a"><span class="need">답변 입력 필요</span><br>
+          광고 규정 검토 범위와 최종 확인 책임이 누구에게 있는지, 실제 운영 기준으로 적어 주세요.</div></details>
+      <details><summary>네이버·유튜브 자동 업로드 정책 위반 위험은 없나요?</summary>
+        <div class="a"><span class="need">답변 입력 필요</span><br>
+          플랫폼 정책 대응 방식(발행 간격, 계정 연결 방식 등)을 실제 구현 기준으로 적어 주세요.</div></details>
+      <details><summary>고객 정보·개인정보는 어떻게 처리하나요?</summary>
+        <div class="a"><span class="need">답변 입력 필요</span><br>
+          입력 데이터의 저장 위치와 보관 기간을 실제 구조 기준으로 적어 주세요.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 상담 ═══ -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="final-card">
+      <div class="contact-grid">
+        <div>
+          <h2>상담 전에, 결과물부터<br>직접 확인하세요</h2>
+          <p class="sub">우리 사무소 주제와 맞는지 보고 결정하시면 됩니다.</p>
+          <div class="cta-row">
+            <a class="btn btn-ghost" href="#samples">결과물 다시 보기</a>
+          </div>
+          <p class="hero-note">상담 접수 준비 중입니다. 현재 입력한 내용은 전송되지 않습니다.</p>
+        </div>
+        <ContactForm client:load />
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>SFAU</b> · 노무·법률 사무소 전용 SNS 자동화<br>
+      상호 [입력 필요] · 사업자등록번호 [입력 필요] · 대표 [입력 필요]</div>
+    <!-- 약관 · 방침 문서가 준비되면 href 를 그 주소로 바꾼다 -->
+    <div>전화 [입력 필요] · 이메일 [입력 필요] · 카카오톡 채널 [입력 필요]<br><a href="#">이용약관</a> · <a href="#">개인정보처리방침</a></div>
+  </div>
+</footer>
 </Base>
