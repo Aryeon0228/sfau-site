@@ -1,49 +1,28 @@
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>자주 묻는 질문</h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>틀린 내용이 올라가면 어떻게 되나요?<span class="ic ic-expand_more"></span></summary>
-        <p>글에 나온 조문과 숫자를 원문과 대조해, 다르면 발행을 막고 어느 문단인지 알려 드립니다. 통과한 콘텐츠만 올라갑니다.</p>
-      </details>
-      <details>
-        <summary>어떤 업종에 맞나요?<span class="ic ic-expand_more"></span></summary>
-        <p>지금은 노무 · 법률 사무소 전용입니다. 세무 · 회계 · 의료 분야는 준비 중입니다.</p>
-      </details>
-      <details>
-        <summary>AI 사용료는 얼마나 드나요?<span class="ic ic-expand_more"></span></summary>
-        <p>블로그 글 한 편에 350원 안팎입니다. 자체 측정값이며, 고른 AI 모델에 따라 달라집니다. 영상은 내레이션 사용량에 따라 따로 듭니다.</p>
-      </details>
-      <details>
-        <summary>컴퓨터를 계속 켜 둬야 하나요?<span class="ic ic-expand_more"></span></summary>
-        <p>예약 생성은 프로그램이 켜져 있는 동안 동작합니다. 윈도우를 켤 때 함께 실행되도록 설정할 수 있습니다.</p>
-      </details>
-      <details>
-        <summary>여러 대의 PC나 여러 계정으로 쓸 수 있나요?<span class="ic ic-expand_more"></span></summary>
-        <p>시리얼 하나는 PC 1대, 계정 1개에 묶입니다. PC를 바꿀 때는 등록을 해제하고 새 PC에서 다시 등록합니다.</p>
-      </details>
-      <details>
-        <summary>맥에서도 쓸 수 있나요?<span class="ic ic-expand_more"></span></summary>
-        <p>지금은 윈도우 PC 전용입니다.</p>
-      </details>
-      <details>
-        <summary>변호사 · 노무사 광고 규정 검토는 어떻게 하나요?<span class="ic ic-expand_more"></span></summary>
-        <p>[답변 입력 필요]</p>
-      </details>
-      <details>
-        <summary>네이버 · 유튜브 자동 업로드 정책 위반 위험은 없나요?<span class="ic ic-expand_more"></span></summary>
-        <p>[답변 입력 필요]</p>
-      </details>
-      <details>
-        <summary>고객 정보 · 개인정보는 어떻게 처리하나요?<span class="ic ic-expand_more"></span></summary>
-        <p>[답변 입력 필요]</p>
-      </details>
-      <details>
-        <summary>오류가 발견되면 책임 범위는 어떻게 되나요?<span class="ic ic-expand_more"></span></summary>
-        <p>[답변 입력 필요]</p>
-      </details>
+---
+const todo = '[답변 입력 필요]';
+const questions = [
+  ['어떤 채널에 올릴 수 있나요?', '네이버 블로그, 유튜브, 인스타그램, 틱톡, 네이버 클립에 올릴 수 있습니다.'],
+  ['콘텐츠를 직접 확인한 뒤 올릴 수 있나요?', '수동 발행을 선택하면 원하는 때 직접 올릴 수 있습니다. 자동 발행을 선택하면 정해 둔 시간에 올라갑니다.'],
+  ['어떤 업종에 맞나요?', '지금은 노무 · 법률 사무소 전용입니다. 세무 · 회계 · 의료 분야는 준비 중입니다.'],
+  ['이용 요금에 AI 사용료도 포함되나요?', '365일 이용권은 990,000원이며 AI 사용료는 별도입니다. 블로그 글 1편에 약 350원이고, 영상 내레이션은 따로 과금됩니다.'],
+  ['컴퓨터를 계속 켜 둬야 하나요?', '예약 생성은 프로그램이 켜져 있는 동안 동작합니다.'],
+  ['여러 PC나 계정에서 사용할 수 있나요?', '시리얼 1개로 윈도우 PC 1대와 계정 1개를 연결할 수 있습니다.'],
+  ['변호사 · 노무사 광고 규정 검토는 어떻게 하나요?', todo],
+  ['네이버 · 유튜브 자동 업로드 정책 위반 위험은 없나요?', todo],
+  ['고객 정보 · 개인정보는 어떻게 처리하나요?', todo],
+  ['오류가 발견되면 책임 범위는 어떻게 되나요?', todo],
+];
+---
+<section id="faq">
+  <div class="wrap split faq">
+    <h2>자주 묻는 질문</h2>
+    <div>
+      {questions.map(([question, answer]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
     </div>
   </div>
 </section>

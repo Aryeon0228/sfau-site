@@ -1,6 +1,12 @@
-<footer class="footer ink">
-  <p class="footer-mark" aria-hidden="true">SFAU</p>
+---
+import Logo from './Logo.astro';
+---
+<footer>
   <div class="wrap">
+    <div class="row">
+      <Logo />
+      <a href="#top">맨 위로 ↑</a>
+    </div>
     <dl class="biz">
       <div><dt>상호</dt><dd>[상호명]</dd></div>
       <div><dt>사업자등록번호</dt><dd>[번호]</dd></div>
@@ -9,13 +15,7 @@
       <div><dt>이메일</dt><dd>[이메일]</dd></div>
       <div><dt>카카오톡 채널</dt><dd>[링크]</dd></div>
     </dl>
-    <div class="foot-end">
-      <!-- 약관 · 방침 문서가 준비되면 href 를 그 주소로 바꾼다 -->
-      <nav class="foot-links" aria-label="약관">
-        <a href="#">이용약관</a>
-        <a href="#">개인정보처리방침</a>
-      </nav>
-      <span>© 2026 SFAU</span>
-    </div>
+    <!-- 약관 · 방침 문서가 준비되면 href 를 그 주소로 바꾼다 -->
+    <p class="foot-links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a></p>
   </div>
 </footer>
