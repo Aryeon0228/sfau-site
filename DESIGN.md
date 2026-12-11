@@ -219,3 +219,9 @@ A single solid triangular glass prism, equilateral, standing upright and seen st
 ```text
 Premium minimal 3D product render for a legal-tech landing page hero. Centered composition with generous empty margin on a seamless warm ivory background (#FAF7F0), soft studio light from the upper left, gentle soft shadow on the ivory floor. Subject: three thick rounded sheets of frosted translucent glass, like blank document pages, floating upright in a staggered row with slight depth, each sheet with faint embossed horizontal lines but no readable writing. The sheets pass through three thin polished brass rings, one ring per sheet, suggesting three checkpoints. In front, a solid deep navy blue (#12305E) glossy glass seal disc with a single clean embossed check mark, tilted slightly toward the camera. Materials limited to frosted clear glass, deep navy glass, and muted brushed brass (#A98A54). Calm, trustworthy, modern, digital, precise. Solid volumes with soft speculars, no line art, no wireframes. No people, no hands, no text, no letters, no numbers, no logos, no bright yellow, no dark background.
 ```
+
+## 회사 소개 문구 (2026-12-11, 대표님)
+
+- 로고 아래 영문: SPECIALIST FIRM ADVANCEMENT UNION.
+- 도입 사례 다음에 `#about` 회사 소개 구획: "전문직 브랜드 성장 플랫폼", 한 줄 소개, 사업 영역 다섯 가지, "전문직의 브랜드를 키우는 전문직 마케팅 그룹".
+- 세무사 · 회계사는 회사 사업 영역 목록에만 나온다. 프로그램 설명은 노무 · 법률 전용 그대로다.

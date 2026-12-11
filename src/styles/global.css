@@ -373,3 +373,17 @@ footer a{text-underline-offset:3px}
 .preview-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
 .preview .aud-row{justify-content:flex-start}
 @media(max-width:980px){.preview-grid{grid-template-columns:1fr;gap:40px}.hero-art{max-width:420px}}
+
+/* 회사 소개 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-pos{margin:28px 0 0;padding-left:18px;border-left:3px solid var(--brass);font-size:17px;line-height:1.75;color:var(--ink2);word-break:keep-all}
+.about-pos b{color:var(--navy)}
+.about-label{margin:6px 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--mut)}
+.areas{list-style:none;margin:0;padding:0;background:var(--white);border:1px solid var(--line2);border-radius:var(--r)}
+.areas li{display:flex;gap:18px;align-items:baseline;padding:20px 26px;font-size:17px;font-weight:600;color:var(--ink);word-break:keep-all}
+.areas li+li{border-top:1px solid var(--line2)}
+.areas .n{flex:none;font-family:"Noto Serif KR",serif;font-weight:600;font-size:15px;color:var(--brass)}
+@media(max-width:980px){.about-grid{grid-template-columns:1fr;gap:36px}}
+nav.main a{white-space:nowrap}
+@media(max-width:1240px){.logo-for{display:none}}
+@media(max-width:1100px){nav.main a{padding:10px 9px;font-size:14.5px}}
