@@ -355,3 +355,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 footer a{text-underline-offset:3px}
 @media(max-width:980px){.contact-grid{grid-template-columns:1fr}.real-row.three{grid-template-columns:1fr}}
 @media(max-width:620px){.row2,.real-row{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(3,1fr)}.form{padding:22px}}
+
+/* 예시 업종 탭: 두 업종의 글을 겹쳐 두어 카드 높이가 바뀌지 않게 한다 */
+.swap{display:grid}
+.swap>[data-for]{grid-area:1/1;min-width:0}
+.swap>.off{visibility:hidden}
+.blog-tags.swap{display:grid}
+.blog-tags>[data-for]{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
+.blog-tags>[data-for]>span{font-size:12px;font-weight:600;color:var(--ink2);background:#f4f6fa;border-radius:6px;padding:4px 9px}
+.blog-tags>[data-for]{font-size:0;background:none;padding:0}

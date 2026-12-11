@@ -17,18 +17,28 @@
       c1:"주택임대차보호법 등", c2:"사건번호 실재 확인"}
   };
   var tabs = document.querySelectorAll("[data-aud]");
+  // 두 업종의 글을 같은 자리에 겹쳐 두고 하나만 보이게 한다.
+  // 글 길이가 달라도 카드 높이가 그대로라서, 탭을 눌러도 왼쪽 문구가 움직이지 않는다.
+  var SLOTS = {"m-topic":"topic","m-short":"short","m-blog":"blog","m-blog-sub":"blogSub","c1":"c1","c2":"c2","m-topic-sub":"tags"};
+  Object.keys(SLOTS).forEach(function(id){
+    var el = document.getElementById(id), field = SLOTS[id];
+    el.textContent = "";
+    el.classList.add("swap");
+    Object.keys(AUD).forEach(function(key){
+      var box = document.createElement("span");
+      box.dataset.for = key;
+      var v = AUD[key][field];
+      if (Array.isArray(v)) v.forEach(function(t){ var s = document.createElement("span"); s.textContent = t; box.appendChild(s); });
+      else box.textContent = v;
+      el.appendChild(box);
+    });
+  });
   function setAud(key){
-    var d = AUD[key]; if(!d) return;
-    document.getElementById("m-topic").textContent = d.topic;
-    document.getElementById("m-short").textContent = d.short;
-    document.getElementById("m-blog").textContent = d.blog;
-    document.getElementById("m-blog-sub").textContent = d.blogSub;
-    document.getElementById("c1").textContent = d.c1;
-    document.getElementById("c2").textContent = d.c2;
-    var tagBox = document.getElementById("m-topic-sub");
-    tagBox.innerHTML = "";
-    d.tags.forEach(function(t){
-      var s = document.createElement("span"); s.textContent = t; tagBox.appendChild(s);
+    if(!AUD[key]) return;
+    document.querySelectorAll(".swap > [data-for]").forEach(function(box){
+      var on = box.dataset.for === key;
+      box.classList.toggle("off", !on);
+      box.setAttribute("aria-hidden", on ? "false" : "true");
     });
     tabs.forEach(function(t){ t.setAttribute("aria-selected", t.dataset.aud===key ? "true":"false"); });
     runChecks();
@@ -50,7 +60,7 @@
     timers.push(setTimeout(function(){ publish.classList.add("on"); }, reduced ? 0 : 450*4));
   }
   document.getElementById("replay").addEventListener("click", runChecks);
-  runChecks();
+  setAud("labor");
 
   /* verify tabs */
   var V = [
