@@ -49,7 +49,7 @@ const base = import.meta.env.BASE_URL;
       <div class="hero-channels">
         <span>네이버 블로그</span><span>유튜브 쇼츠</span><span>인스타그램 릴스</span><span>자동 업로드</span>
       </div>
-      <p class="hero-note">점검을 통과하지 못하면 <b>발행하지 않습니다.</b> 왜 막혔는지 이유를 알려드립니다.</p>
+      <p class="hero-note">점검을 통과하지 못하면 <b>발행하지 않습니다.</b> 막은 이유를 알려드립니다.</p>
     </div>
 
     <div class="hero-art">
@@ -149,11 +149,11 @@ const base = import.meta.env.BASE_URL;
       신뢰 문제로 돌아옵니다. 그래서 SFAU는 쓰는 일보다 확인하는 일에 더 공을 들였습니다.</p>
     <div class="pains">
       <div class="pain"><div class="n">01</div><h3>없는 판례를 지어냅니다</h3>
-        <p>일반 AI는 그럴듯한 사건번호를 만들어 냅니다. SFAU는 확인되지 않은 판례는 글에 싣지 않습니다.</p></div>
+        <p>일반 AI는 그럴듯한 사건번호를 만들어 냅니다. SFAU는 확인하지 못한 판례를 글에 싣지 않습니다.</p></div>
       <div class="pain"><div class="n">02</div><h3>숫자가 원문에 없습니다</h3>
-        <p>기간·금액·비율이 시행 중인 조문 원문에 실제로 있는지 대조합니다. 없으면 발행이 막힙니다.</p></div>
+        <p>기간·금액·비율이 시행 중인 조문 원문에 실제로 있는지 대조합니다. 없으면 발행하지 않습니다.</p></div>
       <div class="pain"><div class="n">03</div><h3>내 글과 겹칩니다</h3>
-        <p>검색 상위 글, 그리고 전에 올린 내 글과 조문·숫자가 겹치는지 봅니다. 같은 글의 반복 발행을 막습니다.</p></div>
+        <p>검색 상위 글, 그리고 전에 올린 내 글과 조문·숫자가 겹치는지 봅니다. 같은 글을 되풀이해 발행하지 않습니다.</p></div>
     </div>
   </div>
 </section>
@@ -163,7 +163,7 @@ const base = import.meta.env.BASE_URL;
   <div class="wrap">
     <div class="kicker">점검 시스템 · 3중 점검</div>
     <h2>판례 · 법령 · 기존 포스팅,<br>세 번 확인하고 발행합니다</h2>
-    <p class="sub">각 점검을 눌러 보세요. 무엇과 대조하는지, 어떤 경우에 발행이 막히는지 보여드립니다.</p>
+    <p class="sub">각 점검을 눌러 보세요. 무엇과 대조하는지, 어떤 경우에 발행을 막는지 보여드립니다.</p>
 
     <div class="vtabs" role="tablist" aria-label="점검 종류">
       <button class="vtab" role="tab" aria-selected="true" data-v="0"><span class="vn">01</span><b>법령 점검</b>
@@ -177,18 +177,17 @@ const base = import.meta.env.BASE_URL;
     <div class="vdetail">
       <div>
         <h3 id="v-title">법령 점검</h3>
-        <p id="v-desc">시행 중인 조문인지, 글에 적힌 기간·금액·비율이 원문에 실제로 있는지를
+        <p id="v-desc">시행 중인 조문인지, 글에 적은 기간·금액·비율이 원문에 실제로 있는지를
           국가법령정보센터의 조문 원문과 한 줄씩 대조합니다.</p>
       </div>
       <div style="display:grid;gap:12px">
-        <div class="example bad"><b>✕ 이렇게 되면 발행이 막힙니다</b><span id="v-bad">원문에 없는 금액이나, 이미 개정된 조문을 근거로 쓴 경우</span></div>
-        <div class="example good"><b>✓ 통과하면</b><span id="v-good">근거 조항이 글에 함께 표시된 상태로 발행됩니다.</span></div>
+        <div class="example bad"><b>✕ 이런 경우 발행을 막습니다</b><span id="v-bad">원문에 없는 금액이나, 이미 개정된 조문을 근거로 쓴 경우</span></div>
+        <div class="example good"><b>✓ 통과하면</b><span id="v-good">근거 조항을 글에 함께 표시해 발행합니다.</span></div>
       </div>
     </div>
 
     <div class="gate"><b>발행 원칙</b>
-      <span>점검을 통과한 콘텐츠만 발행합니다. 오류가 의심되면 발행하지 않고, 어느 점검에서
-      왜 막혔는지 원인을 알려드립니다. “오류율 제로” 같은 약속은 하지 않습니다.</span></div>
+      <span>점검을 통과한 콘텐츠만 발행합니다. 오류가 의심되면 발행하지 않고, 어느 점검에서 왜 막았는지 알려드립니다. “오류율 제로” 같은 약속은 하지 않습니다.</span></div>
   </div>
 </section>
 
@@ -199,7 +198,7 @@ const base = import.meta.env.BASE_URL;
     <h2>주제 선정부터 업로드까지 자동,<br>대표님은 결과만 확인하면 됩니다</h2>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>주제 추천</h3>
-        <p>네이버·유튜브 검색 흐름을 매주 반영해 상위 노출에 유리한 주제를 고릅니다. 직접 입력도 됩니다.</p></div>
+        <p>네이버·유튜브 검색 흐름을 매주 반영해 상위 노출에 유리한 주제를 고릅니다. 직접 입력해도 됩니다.</p></div>
       <div class="step"><div class="n">2</div><h3>글·영상 생성</h3>
         <p>조문 원문을 먼저 읽은 뒤 블로그 글과 9:16 숏폼 대본을 씁니다. 내레이션과 자막까지 만듭니다.</p></div>
       <div class="step"><div class="n">3</div><h3>3중 점검</h3>
@@ -219,7 +218,7 @@ const base = import.meta.env.BASE_URL;
   <div class="wrap">
     <div class="kicker">주요 기능 · 결과물</div>
     <h2>직접 보고 판단하세요</h2>
-    <p class="sub">블로그 글은 구성 예시이고, 영상과 블로그 이미지는 노무법인 권리 계정용으로 프로그램이 만든 것입니다.</p>
+    <p class="sub">블로그 글은 구성 예시이고, 영상과 블로그 이미지는 노무법인 권리 계정용으로 SFAU가 만들었습니다.</p>
     <div class="sample-grid">
       <div>
         <div class="blog-card">
@@ -232,7 +231,7 @@ const base = import.meta.env.BASE_URL;
               금액·기간 수치는 시행 중인 조문 기준으로 표기했습니다.</div>
           </div>
         </div>
-        <p class="sample-cap">글마다 근거 조항이 표시됩니다. 숫자가 원문과 다르면 발행 자체가 막힙니다.</p>
+        <p class="sample-cap">글마다 근거 조항을 표시합니다. 숫자가 원문과 다르면 발행하지 않습니다.</p>
         <div class="thumbs">
           {[['01', '실업급여 자진신고 표지'], ['02', '자진신고하면 뭐가 달라질까?'], ['03', '언제 해야 인정될까?'], ['04', '받은 돈은 어떻게 될까?'], ['05', '신고 전에 무엇부터?']].map(([n, alt]) =>
             <img src={`${base}assets/img/card-${n}.jpg`} width="540" height="540" loading="lazy" alt={alt}>)}
@@ -280,7 +279,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div class="cost-card">
         <h3>AI 비용은 따로 듭니다</h3>
-        <p>블로그 글 1편에 AI 비용 약 350원, 영상 내레이션 비용이 별도로 과금됩니다.
+        <p>블로그 글 1편에 AI 비용이 약 350원 들고, 영상 내레이션 비용은 따로 듭니다.
           발행량을 넣어 월 예상 비용을 직접 계산해 보세요.</p>
         <div class="calc">
           <label for="posts">월 블로그 발행 <output id="posts-out">20편</output></label>
@@ -289,7 +288,7 @@ const base = import.meta.env.BASE_URL;
             <span style="color:var(--mut);font-size:13px">(글 생성 기준 · 내레이션 제외)</span></div>
         </div>
         <p class="fine">· 윈도우 PC 전용입니다. 맥은 지원하지 않습니다.<br>
-          · 예약 생성은 프로그램이 켜져 있을 때만 동작합니다.<br>
+          · 예약 생성은 프로그램을 켜 둔 동안에만 동작합니다.<br>
           · 갱신·환불 규정은 계약 전 문서로 안내드립니다.</p>
       </div>
     </div>
@@ -307,7 +306,7 @@ const base = import.meta.env.BASE_URL;
       <div class="who"><div class="avatar">이</div>
         <div><b>이관수 대표노무사</b><span>노무법인 권리 · SFAU 개발 · 20년 전문직 출신</span></div></div>
       <p class="honest">위 후기는 프로그램을 만든 대표 본인의 후기입니다. 도입 사무소의 독립 사례는
-        확보되는 대로 이 자리에 추가하겠습니다. 근거 없는 성장 수치로 설득하지 않겠습니다.</p>
+        확보하는 대로 이 자리에 추가하겠습니다. 근거 없는 성장 수치로 설득하지 않겠습니다.</p>
     </div>
   </div>
 </section>
@@ -319,15 +318,15 @@ const base = import.meta.env.BASE_URL;
     <h2>도입 전에 확인하세요</h2>
     <div class="faq">
       <details><summary>어떤 사무소가 쓸 수 있나요?</summary>
-        <div class="a">지금은 노무·법률 사무소 전용입니다. 판례·법령 점검 로직이 이 업종에 맞춰져 있기 때문입니다.</div></details>
+        <div class="a">지금은 노무·법률 사무소 전용입니다. 판례·법령 점검 로직을 이 업종에 맞췄기 때문입니다.</div></details>
       <details><summary>점검에서 걸리면 어떻게 되나요?</summary>
-        <div class="a">발행하지 않습니다. 어느 점검에서 왜 막혔는지 원인을 알려드리므로,
+        <div class="a">발행하지 않습니다. 어느 점검에서 왜 막았는지 알려드리므로,
           내용을 고쳐 다시 발행할 수 있습니다.</div></details>
       <details><summary>PC를 계속 켜둬야 하나요?</summary>
-        <div class="a">예약 생성은 프로그램이 켜져 있을 때만 동작합니다. 윈도우 PC 1대·계정 1개 기준이며,
+        <div class="a">예약 생성은 프로그램을 켜 둔 동안에만 동작합니다. 윈도우 PC 1대·계정 1개 기준이며,
           맥은 지원하지 않습니다.</div></details>
       <details><summary>이용권 외에 비용이 또 드나요?</summary>
-        <div class="a">블로그 글 1편에 AI 비용 약 350원, 영상 내레이션 비용이 별도로 과금됩니다.
+        <div class="a">블로그 글 1편에 AI 비용이 약 350원 들고, 영상 내레이션 비용은 따로 듭니다.
           월 20편 기준 약 7,000원 수준입니다. 위 가격 섹션에서 직접 계산해 볼 수 있습니다.</div></details>
       <details><summary>변호사·노무사 광고 규정 검토는 어떻게 하나요?</summary>
         <div class="a"><span class="need">답변 입력 필요</span><br>
@@ -353,7 +352,7 @@ const base = import.meta.env.BASE_URL;
           <div class="cta-row">
             <a class="btn btn-ghost" href="#samples">결과물 다시 보기</a>
           </div>
-          <p class="hero-note">상담 접수 준비 중입니다. 현재 입력한 내용은 전송되지 않습니다.</p>
+          <p class="hero-note">상담 접수 준비 중입니다. 입력한 내용은 아직 전송하지 않습니다.</p>
         </div>
         <ContactForm client:load />
       </div>

@@ -18,7 +18,7 @@ export default function ContactForm() {
       el.querySelector(':invalid')?.focus();
       return;
     }
-    setStatus('시안 단계라 아직 접수되지 않습니다. 접수처 연결 후 동작합니다.');
+    setStatus('시안 단계라 아직 접수하지 않습니다. 접수처를 연결한 뒤 동작합니다.');
   }
 
   return (
