@@ -364,3 +364,12 @@ footer a{text-underline-offset:3px}
 .blog-tags>[data-for]{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
 .blog-tags>[data-for]>span{font-size:12px;font-weight:600;color:var(--ink2);background:#f4f6fa;border-radius:6px;padding:4px 9px}
 .blog-tags>[data-for]{font-size:0;background:none;padding:0}
+
+/* 첫 화면 오른쪽 그림, 그 아래로 내려온 결과물 구성 예시 */
+.hero-art{position:relative;justify-self:center;width:min(100%,540px)}
+.hero-art img{width:100%;height:auto;border-radius:28px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.preview{padding-bottom:40px}
+.preview-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.preview .aud-row{justify-content:flex-start}
+@media(max-width:980px){.preview-grid{grid-template-columns:1fr;gap:40px}.hero-art{max-width:420px}}

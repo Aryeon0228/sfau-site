@@ -208,3 +208,14 @@ A single solid triangular glass prism, equilateral, standing upright and seen st
 - 시안에서 옮기지 않은 것: 디자인 노트와 수정 프롬프트 구획, "수정 프롬프트 받기" 버튼, "세무 · 의료 준비 중" 문구 (이 페이지에서는 언급하지 않기로 함).
 - 시안과 다르게 한 것: 결과물 구획의 숏폼 그림 두 장 자리에 실제 영상 고르기를 넣고, 블로그 예시 아래에 실제 블로그 이미지 5장을 넣었다. 마무리 카드에는 상담 양식을 넣었다.
 - 실제 영상 · 블로그 주소와 화면 캡처는 `index.astro` 맨 위 목록에 넣는다. 비어 있으면 화면에 나오지 않는다.
+
+## 첫 화면 오른쪽 그림 (2026-12-11)
+
+- 숏폼 · 블로그 예시 카드 두 장은 채널 띠 아래 `#preview` 구획으로 내렸다. 두 업종의 글을 겹쳐 두어 탭을 눌러도 높이가 바뀌지 않는다.
+- 첫 화면 오른쪽은 그림 한 장이다 (`public/assets/img/hero-art.webp`). 김소연 님 주문: 신뢰를 주면서 현대적이고 디지털적인 느낌.
+- 내용: 반투명 유리 문서 세 장이 황동 고리 세 개를 지나고 (3중 점검), 앞에 남색 유리 확인 도장이 놓여 있다. 가장자리는 둥근 마스크로 바탕에 녹인다.
+- 힉스필드 gpt_image_2_6, 1:1, 한 장.
+
+```text
+Premium minimal 3D product render for a legal-tech landing page hero. Centered composition with generous empty margin on a seamless warm ivory background (#FAF7F0), soft studio light from the upper left, gentle soft shadow on the ivory floor. Subject: three thick rounded sheets of frosted translucent glass, like blank document pages, floating upright in a staggered row with slight depth, each sheet with faint embossed horizontal lines but no readable writing. The sheets pass through three thin polished brass rings, one ring per sheet, suggesting three checkpoints. In front, a solid deep navy blue (#12305E) glossy glass seal disc with a single clean embossed check mark, tilted slightly toward the camera. Materials limited to frosted clear glass, deep navy glass, and muted brushed brass (#A98A54). Calm, trustworthy, modern, digital, precise. Solid volumes with soft speculars, no line art, no wireframes. No people, no hands, no text, no letters, no numbers, no logos, no bright yellow, no dark background.
+```
