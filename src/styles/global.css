@@ -16,7 +16,7 @@ a{color:inherit}
 
 /* ── header ── */
 header{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
-.hbar{display:flex;align-items:center;gap:20px;min-height:76px;padding-top:8px;padding-bottom:8px}
+.hbar{display:flex;align-items:center;gap:13px;min-height:76px;padding-top:8px;padding-bottom:8px}
 .logo{text-decoration:none;line-height:1;flex:none}
 .logo .word{font-family:"Noto Serif KR",serif;font-weight:700;font-size:31px;letter-spacing:.06em;color:var(--navy);position:relative}
 .logo .word::after{content:"";position:absolute;left:-4px;right:38%;bottom:2px;height:9px;
@@ -24,7 +24,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.94);backdro
 .logo small{display:block;font-size:8.5px;letter-spacing:.24em;color:var(--mut);font-weight:600;margin-top:5px}
 .logo-for{border-left:1px solid var(--line);padding-left:20px;font-size:13.5px;color:var(--ink2);white-space:nowrap}
 nav.main{display:flex;gap:2px;margin-left:auto}
-nav.main a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink2);padding:10px 13px;border-radius:10px}
+nav.main a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink2);padding:10px 8px;border-radius:10px}
 nav.main a:hover{background:var(--chip);color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:14px;padding:15px 26px;
   font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,border-color .15s}
@@ -386,4 +386,14 @@ footer a{text-underline-offset:3px}
 @media(max-width:980px){.about-grid{grid-template-columns:1fr;gap:36px}}
 nav.main a{white-space:nowrap}
 @media(max-width:1240px){.logo-for{display:none}}
-@media(max-width:1100px){nav.main a{padding:10px 9px;font-size:14.5px}}
+
+/* 윈도우 다운로드는 작은 화면에서도 상담 버튼 옆에 둔다. */
+.download-link{display:inline-flex;gap:5px;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap}
+.download-link:hover,.price-links a:last-child:hover{text-decoration:underline;text-underline-offset:4px}
+.price-links{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;margin-top:28px}
+.price-links a:last-child{font-size:15px;font-weight:650}
+@media(max-width:1220px){.hbar{gap:12px}nav.main a{padding:10px 7px;font-size:14px}}
+@media(max-width:1110px){nav.main{display:none}.download-link{margin-left:auto}.hbar .btn{margin-left:0}.logo-for{display:block}}
+@media(max-width:740px){.logo-for{display:none}}
+@media(max-width:560px){.logo small,.hbar .btn span{display:none}.download-link{font-size:14px}.hbar{gap:9px;min-height:62px}.hbar .btn-sm{padding:9px 12px;font-size:13px}}
+@media(max-width:365px){.download-link svg{display:none}.hbar .btn-sm{padding-inline:9px}.logo .word{font-size:22px}}

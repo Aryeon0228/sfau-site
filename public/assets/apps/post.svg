@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="SFAU Post">
+ <defs>
+  <linearGradient id="base" x2=".62" y2="1">
+   <stop stop-color="#233d64"/><stop offset=".53" stop-color="#122340"/><stop offset="1" stop-color="#0b162a"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".32" y2="1">
+   <stop stop-color="#6f8eb9"/><stop offset="1" stop-color="#14213b"/>
+  </linearGradient>
+  <linearGradient id="sky" x2=".4" y2=".9">
+   <stop stop-color="#c1dbff"/><stop offset="1" stop-color="#8eb9fa"/>
+  </linearGradient>
+ </defs>
+ <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#rim)"/>
+ <rect x="106" y="106" width="812" height="812" rx="180" fill="url(#base)"/>
+ <g transform="translate(215 201) scale(6.66)">
+  <path fill="url(#sky)" d="M0 21 21 0h45L45 21Z"/>
+  <path fill="#76a7e9" d="M6 27h39l17 7H23Z"/>
+  <path fill="url(#sky)" d="M2 61 23 40h45L47 61Z"/>
+ </g>
+ <circle cx="702" cy="701" r="165" fill="#101f39"/>
+ <circle cx="702" cy="701" r="144" fill="#f5faff"/>
+ <g fill="#142947"><g transform="translate(702 701) rotate(42)"><path d="M-32-61H32V56L0 111-32 56ZM-32-76V-93Q-32-108-16-108H16Q32-108 32-93V-76Z"/><path d="M-19 53H19L0 84Z" fill="#91baf5"/></g>
+ </g>
+</svg>

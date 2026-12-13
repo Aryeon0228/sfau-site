@@ -1,5 +1,4 @@
 ---
-import '../styles/global.css';
 const { title, description } = Astro.props;
 ---
 <!doctype html>
@@ -20,8 +19,5 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <slot />
-    <script>
-      import '../scripts/page.js';
-    </script>
   </body>
 </html>

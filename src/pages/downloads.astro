@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/downloads.css';
+import clip from '../data/SFAU-Clip.json';
+import post from '../data/SFAU-Post.json';
+import { releaseFor } from '../lib/downloads.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const assets = base + 'assets/apps/';
+const apps = [
+  { name: 'Clip', description: '숏폼 영상 제작', release: releaseFor('Clip', clip),
+    first: '대본 작성에 쓸 AI 키와 사무소 정보를 등록하세요. 내레이션을 넣으려면 ElevenLabs 키를 등록하고 목소리를 고르세요.' },
+  { name: 'Post', description: '블로그 글과 이미지 제작', release: releaseFor('Post', post),
+    first: '글 작성에 쓸 AI 키와 사무소 정보를 입력하세요. 네이버에 글을 올리려면 블로그 계정에도 로그인하세요.' },
+];
+const ready = apps.some(app => app.release);
+---
+<Base title="프로그램 다운로드 | SFAU Clip · SFAU Post" description="Windows PC용 SFAU Clip과 SFAU Post의 다운로드와 설치 방법, 시리얼키 등록 절차를 확인하세요.">
+  <header>
+    <div class="bar">
+      <a href={base} aria-label="SFAU 홈"><img src={assets + 'sfau.png'} alt="SFAU" width="380" height="102"/></a>
+      <a class="home" href={base}><span aria-hidden="true">←</span> 홈페이지로</a>
+    </div>
+  </header>
+  <main>
+    <h1>프로그램 다운로드</h1>
+    <p class="sub">Windows 64비트용입니다. {ready ? '두 제품을 구매하셨다면 각각 설치해 주세요.' : '정식 설치 파일을 준비하고 있습니다. 설치 방법을 먼저 확인해 보세요.'}</p>
+    <div class="grid">
+      {apps.map(({ name, description, release }) => (
+        <article id={name.toLowerCase()}>
+          <div class="label">
+            <img src={assets + name.toLowerCase() + '.svg'} width="76" height="76" alt=""/>
+            <div><h2>SFAU <span>{name}</span></h2><p>{description}</p></div>
+          </div>
+          <a class="preview" href={assets + name.toLowerCase() + '.png'} data-zoom={name} aria-label={`SFAU ${name} 화면 확대`} aria-haspopup="dialog">
+            <img width="2732" height="1600" src={assets + name.toLowerCase() + '.png'} alt={`예시 사무소의 SFAU ${name} 첫 화면`}/>
+            <span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+          </a>
+          {release ? (
+            <>
+              <a class="primary" href={release.url} download={release.file} aria-label={`SFAU ${name} Windows용 다운로드`}>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                Windows용 다운로드
+              </a>
+              <div class="meta">
+                <span>v{release.version} · {(release.size / 1048576).toFixed(1)} MB</span>
+                <a class="guide" href={'#guide' + name} data-guide={name} aria-haspopup="dialog">설치 안내 보기 →</a>
+              </div>
+              <details class="digest"><summary>설치 파일 정보</summary><p>{release.file}</p><code>SHA-256 {release.sha256}</code></details>
+            </>
+          ) : (
+            <div class="waiting">
+              <span>다운로드 준비 중</span>
+              <a class="guide" href={'#guide' + name} data-guide={name} aria-label={`SFAU ${name} 설치 안내 보기`} aria-haspopup="dialog">설치 안내 보기 →</a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+    <div class="info">
+      <h2>설치하기 전에</h2>
+      <details><summary>두 제품을 함께 구매했어요. 시리얼키는 어떻게 등록하나요?</summary><p>Clip과 Post를 각각 설치한 뒤 각 프로그램의 설정에서 해당 제품의 시리얼키를 등록하세요. 시리얼키 하나로 PC 한 대에 등록할 수 있습니다.</p></details>
+      <details><summary>설치하면 바로 글이나 영상을 만들 수 있나요?</summary><p>사용권 등록 후 사무소 정보와 제작에 사용할 AI 서비스 키를 설정해 주세요. AI와 내레이션 사용료는 프로그램 이용료와 별도입니다.</p></details>
+      <details><summary>맥이나 휴대전화에서도 설치할 수 있나요?</summary><p>여기서 안내하는 설치 파일은 Windows 64비트 PC용입니다. 프로그램을 사용할 PC에서 홈페이지를 열어 주세요.</p></details>
+    </div>
+    <div id="guides">
+      {apps.map(({name, first, release}) => (
+        <section id={'guide' + name} aria-label={`SFAU ${name} 설치 안내`}>
+          <h2>SFAU {name} 설치 안내</h2>
+          {!release && <p class="notice">정식 설치 파일을 공개한 후 아래 순서로 설치할 수 있습니다.</p>}
+          <ol>
+            <li><b>설치 파일 열기</b><p>다운로드 폴더에서 <strong>{release?.file ?? `SFAU-${name}-Setup.exe`}</strong> 파일을 두 번 클릭하세요.</p></li>
+            <li><b>SFAU {name} 설치 및 실행</b><p>설치 안내에 따라 진행하고, 설치가 끝나면 SFAU {name}을 실행하세요.</p></li>
+            <li><b>이 PC에 사용권 등록</b><p>설정의 사용권 항목에 <strong>{name}용 시리얼키</strong>를 입력하고 등록하세요.</p></li>
+            <li><b>첫 {name === 'Clip' ? '영상' : '글'} 제작 준비</b><p>{first}</p></li>
+          </ol>
+          <a class="primary" data-guide={name==='Clip'?'Post':'Clip'} href={name==='Clip'?'#guidePost':'#guideClip'}>SFAU {name==='Clip'?'Post':'Clip'} 설치 안내도 보기 →</a>
+        </section>
+      ))}
+    </div>
+  </main>
+  <dialog id="box" aria-labelledby="title">
+    <div class="inner">
+      <div class="row">
+        <h2 id="title"></h2>
+        <form method="dialog"><button aria-label="닫기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+      </div>
+      <div id="big" hidden><img alt=""/></div>
+    </div>
+  </dialog>
+  <script>
+    const box = document.querySelector<HTMLDialogElement>('#box')!;
+    if (typeof box.showModal === 'function') {
+      const guides = document.querySelector<HTMLElement>('#guides')!;
+      const big = box.querySelector<HTMLElement>('#big')!;
+      const photo = big.querySelector('img')!;
+      const title = box.querySelector('h2')!;
+      box.querySelector('.inner')!.append(guides);
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      document.querySelectorAll<HTMLAnchorElement>('[data-guide],[data-zoom]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const name = link.dataset.guide || link.dataset.zoom;
+          const zoom = !!link.dataset.zoom;
+          title.textContent = 'SFAU ' + name + (zoom ? ' 첫 화면' : ' 설치 안내');
+          box.classList.toggle('large', zoom);
+          guides.hidden = zoom;
+          big.hidden = !zoom;
+          if (zoom) {
+            photo.src = link.href;
+            photo.alt = link.querySelector('img')!.alt;
+            big.scrollLeft = 0;
+          }
+          for (const section of guides.querySelectorAll('section')) {
+            section.hidden = section.id !== 'guide' + name;
+          }
+          if (!box.open) box.showModal();
+          box.querySelector('button')!.focus();
+          box.scrollTop = 0;
+        });
+      });
+    }
+  </script>
+</Base>

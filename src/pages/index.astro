@@ -1,4 +1,5 @@
 ---
+import "../styles/global.css";
 import Base from '../layouts/Base.astro';
 import Player from '../components/Player.jsx';
 import ContactForm from '../components/ContactForm.jsx';
@@ -11,6 +12,7 @@ const posts = ['', ''];    // [블로그 URL 1], [블로그 URL 2]
 const screens = ['', '', ''];
 const hasVideos = videos.some(Boolean), hasPosts = posts.some(Boolean), hasScreens = screens.some(Boolean);
 const base = import.meta.env.BASE_URL;
+const downloads = base.replace(/\/?$/, '/') + 'downloads/';
 ---
 <Base
   title="SFAU — 노무·법률 사무소 전용 SNS 자동화"
@@ -24,6 +26,10 @@ const base = import.meta.env.BASE_URL;
       <a href="#how">제품 소개</a><a href="#samples">주요 기능</a><a href="#verify">점검 시스템</a>
       <a href="#story">도입 사례</a><a href="#price">요금 안내</a><a href="#about">회사 소개</a>
     </nav>
+    <a class="download-link" href={downloads}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      다운로드
+    </a>
     <a class="btn btn-navy btn-sm" href="#contact">도입 상담 신청 <span aria-hidden="true">→</span></a>
   </div>
 </header>
@@ -270,12 +276,16 @@ const base = import.meta.env.BASE_URL;
         <div class="price">990,000원</div>
         <small>하루 2,700원꼴 · 부가세 포함 여부는 상담 시 안내</small>
         <ul>
-          <li>블로그 글 + 숏폼 영상 자동 생성·업로드</li>
+          <li>SFAU Clip · 숏폼 영상 제작</li>
+          <li>SFAU Post · 블로그 글과 이미지 제작</li>
           <li>판례·법령·기존 포스팅 3중 점검</li>
           <li>윈도우 PC 1대 · 계정 1개 기준</li>
           <li>노무·법률 사무소 전용</li>
         </ul>
-        <a class="btn btn-navy" href="#contact" style="margin-top:28px">도입 상담 신청 <span aria-hidden="true">→</span></a>
+        <div class="price-links">
+          <a class="btn btn-navy" href="#contact">도입 상담 신청 <span aria-hidden="true">→</span></a>
+          <a href={downloads}>프로그램 다운로드</a>
+        </div>
       </div>
       <div class="cost-card">
         <h3>AI 비용은 따로 듭니다</h3>
@@ -388,7 +398,10 @@ const base = import.meta.env.BASE_URL;
     <div><b>SFAU</b> · Specialist Firm Advancement Union · 전문직 브랜드 성장 플랫폼<br>
       상호 [입력 필요] · 사업자등록번호 [입력 필요] · 대표 [입력 필요]</div>
     <!-- 약관 · 방침 문서가 준비되면 href 를 그 주소로 바꾼다 -->
-    <div>전화 [입력 필요] · 이메일 [입력 필요] · 카카오톡 채널 [입력 필요]<br><a href="#">이용약관</a> · <a href="#">개인정보처리방침</a></div>
+    <div>전화 [입력 필요] · 이메일 [입력 필요] · 카카오톡 채널 [입력 필요]<br><a href={downloads}>프로그램 다운로드</a> · <a href="#">이용약관</a> · <a href="#">개인정보처리방침</a></div>
   </div>
 </footer>
+<script>
+  import '../scripts/page.js';
+</script>
 </Base>
