@@ -262,7 +262,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
 .need{display:inline-block;background:var(--badbg);color:var(--bad);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px}
 
 /* final cta — light card, not a dark band */
-.final{padding-top:0}
+.final{padding-top:0;scroll-margin-top:88px}
 .final-card{background:linear-gradient(180deg,#fdfbf5,#f5efe0);border:1px solid var(--line);
   border-radius:26px;padding:64px 32px;text-align:center}
 .final .sub{margin-inline:auto}

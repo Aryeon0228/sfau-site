@@ -97,6 +97,13 @@ const ready = apps.some(app => app.release);
       const title = box.querySelector('h2')!;
       box.querySelector('.inner')!.append(guides);
       box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      function showGuideFromLink() {
+        const product = { '#guideClip': 'Clip', '#guidePost': 'Post' }[location.hash];
+        if (!product) return;
+        const link = document.querySelector<HTMLAnchorElement>(`article [data-guide="${product}"]`)!;
+        link.focus({preventScroll: true});
+        link.click();
+      }
       document.querySelectorAll<HTMLAnchorElement>('[data-guide],[data-zoom]').forEach(link => {
         link.addEventListener('click', event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -119,6 +126,13 @@ const ready = apps.some(app => app.release);
           box.querySelector('button')!.focus();
           box.scrollTop = 0;
         });
+      });
+      showGuideFromLink();
+      window.addEventListener('hashchange', showGuideFromLink);
+      box.addEventListener('close', () => {
+        if (['#guideClip', '#guidePost'].includes(location.hash)) {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
       });
     }
   </script>

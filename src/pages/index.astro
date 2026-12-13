@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import Base from '../layouts/Base.astro';
 import Player from '../components/Player.jsx';
-import ContactForm from '../components/ContactForm.jsx';
 
 // 실제 게시물 주소. 빈 칸이면 화면에 나오지 않는다.
 // 영상은 유튜브 임베드 주소 (https://www.youtube.com/embed/…), 블로그는 글 주소를 넣는다.
@@ -30,7 +29,7 @@ const downloads = base.replace(/\/?$/, '/') + 'downloads/';
       <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
       다운로드
     </a>
-    <a class="btn btn-navy btn-sm" href="#contact">도입 상담 신청 <span aria-hidden="true">→</span></a>
+    <a class="btn btn-navy btn-sm" href="#contact">도입 안내 <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -43,7 +42,7 @@ const downloads = base.replace(/\/?$/, '/') + 'downloads/';
       <p class="lede">주제만 입력하면 블로그 글과 숏폼 영상을 만들고,
         판례·법령을 점검한 뒤 SNS에 자동 업로드합니다. 노무·법률 사무소 전용.</p>
       <div class="cta-row">
-        <a class="btn btn-navy" href="#contact">도입 상담 신청 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-navy" href="#contact">도입 안내 <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#samples"><span class="play-ic" aria-hidden="true">▶</span>무료 데모 영상 보기</a>
       </div>
       <div class="hero-checks">
@@ -283,7 +282,7 @@ const downloads = base.replace(/\/?$/, '/') + 'downloads/';
           <li>노무·법률 사무소 전용</li>
         </ul>
         <div class="price-links">
-          <a class="btn btn-navy" href="#contact">도입 상담 신청 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-navy" href="#contact">도입 안내 <span aria-hidden="true">→</span></a>
           <a href={downloads}>프로그램 다운로드</a>
         </div>
       </div>
@@ -361,44 +360,34 @@ const downloads = base.replace(/\/?$/, '/') + 'downloads/';
       <details><summary>이용권 외에 비용이 또 드나요?</summary>
         <div class="a">블로그 글 1편에 AI 비용이 약 350원 들고, 영상 내레이션 비용은 따로 듭니다.
           월 20편 기준 약 7,000원 수준입니다. 위 가격 섹션에서 직접 계산해 볼 수 있습니다.</div></details>
-      <details><summary>변호사·노무사 광고 규정 검토는 어떻게 하나요?</summary>
-        <div class="a"><span class="need">답변 입력 필요</span><br>
-          광고 규정 검토 범위와 최종 확인 책임이 누구에게 있는지, 실제 운영 기준으로 적어 주세요.</div></details>
-      <details><summary>네이버·유튜브 자동 업로드 정책 위반 위험은 없나요?</summary>
-        <div class="a"><span class="need">답변 입력 필요</span><br>
-          플랫폼 정책 대응 방식(발행 간격, 계정 연결 방식 등)을 실제 구현 기준으로 적어 주세요.</div></details>
-      <details><summary>고객 정보·개인정보는 어떻게 처리하나요?</summary>
-        <div class="a"><span class="need">답변 입력 필요</span><br>
-          입력 데이터의 저장 위치와 보관 기간을 실제 구조 기준으로 적어 주세요.</div></details>
+      <details><summary>Clip과 Post를 함께 쓰려면 어떻게 설치하나요?</summary>
+        <div class="a">두 프로그램을 각각 설치하고, 각 프로그램의 설정에서 해당 제품의 시리얼키를 등록합니다.
+          AI 서비스 키와 사무소 정보도 프로그램별로 설정해 주세요.</div></details>
     </div>
   </div>
 </section>
 
-<!-- ═══ 상담 ═══ -->
+<!-- 접수처와 개인정보 안내를 확정한 뒤 ContactForm을 연결한다. -->
 <section class="final" id="contact">
   <div class="wrap">
     <div class="final-card">
-      <div class="contact-grid">
-        <div>
-          <h2>상담 전에, 결과물부터<br>직접 확인하세요</h2>
-          <p class="sub">우리 사무소 주제와 맞는지 보고 결정하시면 됩니다.</p>
-          <div class="cta-row">
-            <a class="btn btn-ghost" href="#samples">결과물 다시 보기</a>
-          </div>
-          <p class="hero-note">상담 접수 준비 중입니다. 입력한 내용은 아직 전송하지 않습니다.</p>
-        </div>
-        <ContactForm client:load />
+      <div class="kicker">도입 안내</div>
+      <h2>첫 실행에 필요한 준비물</h2>
+      <p class="sub">Windows 64비트 PC와 제품별 시리얼키가 필요합니다.<br/>
+        사용할 프로그램을 선택하면 설치부터 첫 제작까지 안내해 드립니다.</p>
+      <div class="cta-row">
+        <a class="btn btn-navy" href={downloads + '#guideClip'}>Clip 설치 안내 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={downloads + '#guidePost'}>Post 설치 안내 <span aria-hidden="true">→</span></a>
       </div>
+      <p class="hero-note">온라인 도입 상담은 준비 중입니다.</p>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div><b>SFAU</b> · Specialist Firm Advancement Union · 전문직 브랜드 성장 플랫폼<br>
-      상호 [입력 필요] · 사업자등록번호 [입력 필요] · 대표 [입력 필요]</div>
-    <!-- 약관 · 방침 문서가 준비되면 href 를 그 주소로 바꾼다 -->
-    <div>전화 [입력 필요] · 이메일 [입력 필요] · 카카오톡 채널 [입력 필요]<br><a href={downloads}>프로그램 다운로드</a> · <a href="#">이용약관</a> · <a href="#">개인정보처리방침</a></div>
+    <div><b>SFAU</b> · Specialist Firm Advancement Union · 전문직 브랜드 성장 플랫폼</div>
+    <div><a href="#faq">자주 묻는 질문</a> · <a href={downloads}>프로그램 다운로드</a> · <a href="#top">맨 위로 ↑</a></div>
   </div>
 </footer>
 <script>
