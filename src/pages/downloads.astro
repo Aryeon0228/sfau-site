@@ -13,7 +13,12 @@ const apps = [
   { name: 'Post', description: '블로그 글과 이미지 제작', release: releaseFor('Post', post),
     first: '글 작성에 쓸 AI 키와 사무소 정보를 입력하세요. 네이버에 글을 올리려면 블로그 계정에도 로그인하세요.' },
 ];
-const ready = apps.some(app => app.release);
+const ready = apps.filter(app => app.release);
+const availability = ready.length === 0
+  ? '정식 설치 파일을 준비하고 있습니다. 설치 방법을 먼저 확인해 보세요.'
+  : ready.length === apps.length
+    ? '두 제품을 구매하셨다면 각각 설치해 주세요.'
+    : `SFAU ${ready[0].name} 설치 파일을 받을 수 있습니다. SFAU ${apps.find(app => !app.release)!.name} 설치 파일은 준비 중입니다.`;
 ---
 <Base title="프로그램 다운로드 | SFAU Clip · SFAU Post" description="Windows PC용 SFAU Clip과 SFAU Post의 다운로드와 설치 방법, 시리얼키 등록 절차를 확인하세요.">
   <header>
@@ -24,7 +29,7 @@ const ready = apps.some(app => app.release);
   </header>
   <main>
     <h1>프로그램 다운로드</h1>
-    <p class="sub">Windows 64비트용입니다. {ready ? '두 제품을 구매하셨다면 각각 설치해 주세요.' : '정식 설치 파일을 준비하고 있습니다. 설치 방법을 먼저 확인해 보세요.'}</p>
+    <p class="sub">Windows 64비트용입니다. {availability}</p>
     <div class="grid">
       {apps.map(({ name, description, release }) => (
         <article id={name.toLowerCase()}>
@@ -43,10 +48,15 @@ const ready = apps.some(app => app.release);
                 Windows용 다운로드
               </a>
               <div class="meta">
-                <span>v{release.version} · {(release.size / 1048576).toFixed(1)} MB</span>
+                <span>v{release.version} · {release.size < 50_000 ? '0.1 MB 미만' : `${(release.size / 1_000_000).toFixed(1)} MB`}</span>
                 <a class="guide" href={'#guide' + name} data-guide={name} aria-haspopup="dialog">설치 안내 보기 →</a>
               </div>
-              <details class="digest"><summary>설치 파일 정보</summary><p>{release.file}</p><code>SHA-256 {release.sha256}</code></details>
+              <details class="digest">
+                <summary>설치 파일 정보</summary>
+                <p>{release.file}</p>
+                <p>{release.size.toLocaleString('ko-KR')}바이트</p>
+                <code>SHA-256 {release.sha256}</code>
+              </details>
             </>
           ) : (
             <div class="waiting">
